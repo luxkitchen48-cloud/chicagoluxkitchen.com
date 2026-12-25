@@ -1,0 +1,10 @@
+# robots.txt for Chicagoland Luxe Kitchen
+User-agent: *
+Allow: /
+
+# Exclude raw source archive folder from indexing
+Disallow: /ZIP%20WEBSITE/
+Disallow: /ZIP WEBSITE/
+
+# XML Sitemap (update domain to your live production domain upon deployment)
+Sitemap: https://www.chicagolandluxekitchen.com/sitemap.xml

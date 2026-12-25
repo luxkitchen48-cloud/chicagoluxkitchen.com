@@ -1,0 +1,10 @@
+# Raw zip archives (not needed for deployment)
+ZIP WEBSITE/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
