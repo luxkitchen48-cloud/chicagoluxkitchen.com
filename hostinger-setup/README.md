@@ -37,4 +37,4 @@ Use hPanel's phpMyAdmin to view or export the `website_inquiries` table. Limit d
 
 ## Current form fields saved
 
-Name, email, phone, preferred contact method, project ZIP, city/neighborhood, property type, selected service(s), project description, timeline, budget, and consent timestamp via the row's `created_at` value.
+Name, email, phone, address, selected service(s), project description, timeline, and consent, with a submission timestamp in `created_at`.
