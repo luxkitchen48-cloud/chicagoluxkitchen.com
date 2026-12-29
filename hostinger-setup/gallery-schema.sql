@@ -1,0 +1,16 @@
+CREATE TABLE gallery_projects (
+ id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+ title VARCHAR(120) NOT NULL,
+ location VARCHAR(120) NOT NULL DEFAULT '',
+ description TEXT NOT NULL,
+ image_file VARCHAR(52) NOT NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE dashboard_login_failures (
+ id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+ attempt_key CHAR(64) NOT NULL,
+ attempted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY (id),
+ KEY login_attempts (attempt_key, attempted_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
