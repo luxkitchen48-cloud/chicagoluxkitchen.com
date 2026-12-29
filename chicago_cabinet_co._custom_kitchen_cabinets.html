@@ -146,6 +146,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
   </style>
+<style>
+@media (min-width:1024px) and (max-width:1399px) {
+  nav[aria-label="Primary"] { display:none !important; }
+  #mobile-menu-toggle { display:inline-flex !important; min-width:44px; min-height:44px; }
+  #mobile-nav:not([hidden]) { display:flex !important; max-height:70vh; overflow:auto; }
+}
+@media (max-width:767px) {
+  body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .luxe-mobile-actions { display:flex !important; position:fixed; z-index:45; left:0; right:0; bottom:0; padding:8px 12px calc(8px + env(safe-area-inset-bottom)); gap:8px; background:#fff; box-shadow:0 -2px 12px rgba(0,0,0,.12); }
+  .luxe-mobile-actions a { min-height:48px; flex:1; display:flex; align-items:center; justify-content:center; border:1px solid #40503a; color:#243021; background:#fff; font:600 14px system-ui,sans-serif; text-decoration:none; border-radius:3px; }
+  .luxe-mobile-actions a:last-child { background:#40503a; color:#fff; }
+}
+.luxe-mobile-actions { display:none; }
+</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -178,10 +192,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="chicago_cabinet_co._homepage.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Home</a>
           <div class="relative">
             <button id="solutions-menu-btn" type="button" aria-expanded="false" aria-controls="solutions-dropdown" class="inline-flex items-center gap-gutter-xs font-body text-body-sm xl:text-body-md text-on-surface border-b border-on-surface pb-gutter-xs whitespace-nowrap">
-              <span data-design-text-token="body-md">Cabinet Solutions</span>
+              <span data-design-text-token="body-md">Services</span>
               <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
             </button>
             <div id="solutions-dropdown" hidden class="absolute left-0 top-full mt-gutter-sm w-56 bg-surface-card border border-outline-subtle rounded-xs py-gutter-sm z-40">
+              <a href="services.html" class="block px-gutter-md py-gutter-sm font-body text-body-md text-on-surface hover:bg-surface-beige">All Services</a>
               <a href="chicago_cabinet_co._cabinet_solutions.html" class="block px-gutter-md py-gutter-sm font-body text-body-md text-on-surface hover:bg-surface-beige">All Cabinet Solutions</a>
               <a href="chicago_cabinet_co._cabinet_solutions.html#stock-cabinets" class="block px-gutter-md py-gutter-sm font-body text-body-md text-on-surface hover:bg-surface-beige">Stock Cabinets</a>
               <a href="chicago_cabinet_co._cabinet_solutions.html#semi-custom-cabinets" class="block px-gutter-md py-gutter-sm font-body text-body-md text-on-surface hover:bg-surface-beige">Semi-Custom Cabinets</a>
@@ -189,7 +204,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
           <a href="chicago_cabinet_co._styles_finishes.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Styles &amp; Finishes</a>
-          <a href="chicago_cabinet_co._projects.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Our Projects</a>
+          <a href="chicago_cabinet_co._projects.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Design Inspiration</a>
           <a href="chicago_cabinet_co._our_process.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Our Process</a>
           <a href="chicago_cabinet_co._about_us.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">About Us</a>
           <a href="chicago_cabinet_co._service_areas.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Service Areas</a>
@@ -211,11 +226,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Mobile Navigation Drawer -->
       <nav id="mobile-nav" aria-label="Mobile" hidden class="lg:hidden border-t border-outline-subtle bg-surface-card px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="services.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Our Services</a>
         <a href="chicago_cabinet_co._homepage.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Home</a>
         <a href="chicago_cabinet_co._cabinet_solutions.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Cabinet Solutions</a>
         <a href="chicago_cabinet_co._custom_kitchen_cabinets.html" class="font-body text-body-md font-medium text-on-surface py-gutter-xs">Custom Kitchen Cabinets</a>
         <a href="chicago_cabinet_co._styles_finishes.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Styles &amp; Finishes</a>
-        <a href="chicago_cabinet_co._projects.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Our Projects</a>
+        <a href="chicago_cabinet_co._projects.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Design Inspiration</a>
         <a href="chicago_cabinet_co._our_process.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Our Process</a>
         <a href="chicago_cabinet_co._about_us.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">About Us</a>
         <a href="chicago_cabinet_co._service_areas.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Service Areas</a>
@@ -974,7 +990,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <li><a href="chicago_cabinet_co._homepage.html" class="font-body text-body-sm text-on-footer-muted hover:text-on-footer transition-colors duration-state-change" data-design-text-token="body-sm">Home</a></li>
             <li><a href="chicago_cabinet_co._cabinet_solutions.html" class="font-body text-body-sm text-on-footer-muted hover:text-on-footer transition-colors duration-state-change" data-design-text-token="body-sm">Cabinet Solutions</a></li>
             <li><a href="chicago_cabinet_co._styles_finishes.html" class="font-body text-body-sm text-on-footer-muted hover:text-on-footer transition-colors duration-state-change" data-design-text-token="body-sm">Styles &amp; Finishes</a></li>
-            <li><a href="chicago_cabinet_co._projects.html" class="font-body text-body-sm text-on-footer-muted hover:text-on-footer transition-colors duration-state-change" data-design-text-token="body-sm">Our Projects</a></li>
+            <li><a href="chicago_cabinet_co._projects.html" class="font-body text-body-sm text-on-footer-muted hover:text-on-footer transition-colors duration-state-change" data-design-text-token="body-sm">Design Inspiration</a></li>
           </ul>
         </div>
 
@@ -1056,4 +1072,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+<div class="luxe-mobile-actions" aria-label="Quick contact"><a href="tel:+13316002536">Call (331) 600-2536</a><a href="chicago_cabinet_co._contact.html#project-enquiry">Free Estimate</a></div>
 </body></html>
