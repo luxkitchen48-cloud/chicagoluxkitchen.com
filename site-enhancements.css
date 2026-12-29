@@ -53,3 +53,8 @@ main section a[class*="rounded-xs"]:hover { border-color: #b38a45; }
   }
   #mobile-menu-toggle { display: none !important; }
 }
+
+/* Keep the full page list available from the laptop menu as well. */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  #mobile-menu-toggle { display: inline-flex !important; }
+}
