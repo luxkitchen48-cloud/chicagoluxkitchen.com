@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 header('Cache-Control: no-store');header('X-Content-Type-Options: nosniff');header('X-Frame-Options: DENY');
-ini_set('session.use_strict_mode','1');ini_set('session.use_only_cookies','1');session_name('CLK_ADMIN');
+ini_set('session.use_strict_mode','1');ini_set('session.use_only_cookies','1');session_name('CLK_STAGE');
 session_set_cookie_params(['httponly'=>true,'secure'=>true,'samesite'=>'Strict','path'=>'/']);session_start();
-if(empty($_SESSION['authenticated'])||time()-(int)($_SESSION['last_activity']??0)>1800){$_SESSION=[];session_destroy();header('Location: /admin/');exit;}
+if(empty($_SESSION['authenticated'])||time()-(int)($_SESSION['last_activity']??0)>1800){$_SESSION=[];session_destroy();header('Location: /preview/admin/');exit;}
 $_SESSION['last_activity']=time();
 function esc(string $s):string{return htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
-$root=realpath(dirname(__DIR__).'/images');$private=dirname(__DIR__,2).'/private';$allowed=[];
+$root=realpath(dirname(__DIR__).'/images');$private=dirname(__DIR__,3).'/private';$allowed=[];
 if($root!==false && is_dir($root)) {
  $it=new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root,FilesystemIterator::SKIP_DOTS));
  foreach($it as $item){
@@ -39,7 +39,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   ob_start();$encoded=match($ext){'png'=>imagepng($new,null,6),'webp'=>imagewebp($new,null,82),default=>imagejpeg($new,null,82)};$data=ob_get_clean();
   imagedestroy($source);imagedestroy($new);
   if(!$encoded||!is_string($data)||$data==='')throw new RuntimeException('Could not prepare the image.');
-  $folder=$private.'/image-backups';
+  $folder=$private.'/staging-image-backups';
   if(!is_dir($folder)&&!mkdir($folder,0700,true)&&!is_dir($folder))throw new RuntimeException('Backup folder unavailable.');
   $lock=fopen($folder.'/.editor.lock','c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('Could not lock image storage.');
   $target=$allowed[$selected];
@@ -54,4 +54,4 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 }
 $version=$selected!==''?(string)hash_file('sha256',$allowed[$selected]):'';
 ?>
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edit website images</title><style>body{font:16px system-ui;background:#f5f3ee;color:#232820}main{max-width:800px;margin:auto;padding:24px}form{background:white;padding:20px;margin:16px 0;border:1px solid #ddd}label{display:block;margin:15px 0}select,input{box-sizing:border-box;width:100%;padding:10px;font:inherit}button{padding:10px;background:#394632;color:white;border:0;border-radius:4px;font:inherit}.error{color:#8b302b}img{display:block;max-width:100%;max-height:340px}</style></head><body><main><a href="/admin/">Back to dashboard</a><h1>Edit website images</h1><p>Replace an existing image across pages that use it. Images are resized and a private backup is saved. Use images you have permission to publish.</p><form method="get"><label>Image<select name="image" required><option value="">Choose an image</option><?php foreach($allowed as $key=>$path):?><option value="<?=esc($key)?>" <?=$selected===$key?'selected':''?>><?=esc($key)?></option><?php endforeach;?></select></label><button>Open image</button></form><?php if($error!==''):?><p class="error" role="alert"><?=esc($error)?></p><?php endif;if($notice!==''):?><p role="status"><?=esc($notice)?></p><?php endif;?><?php if($selected!==''&&$version!==''):?><img src="/images/<?=esc($selected)?>?v=<?=esc($version)?>" alt="Current selected image"><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=esc((string)($_SESSION['csrf']??''))?>"><input type="hidden" name="image" value="<?=esc($selected)?>"><input type="hidden" name="version" value="<?=esc($version)?>"><label>Replacement image<input type="file" name="replacement" accept="image/jpeg,image/png,image/webp" required></label><button>Replace image</button></form><?php endif;?></main></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edit website images</title><style>body{font:16px system-ui;background:#f5f3ee;color:#232820}main{max-width:800px;margin:auto;padding:24px}form{background:white;padding:20px;margin:16px 0;border:1px solid #ddd}label{display:block;margin:15px 0}select,input{box-sizing:border-box;width:100%;padding:10px;font:inherit}button{padding:10px;background:#394632;color:white;border:0;border-radius:4px;font:inherit}.error{color:#8b302b}img{display:block;max-width:100%;max-height:340px}</style></head><body><main><a href="/preview/admin/">Back to dashboard</a><h1>Edit website images</h1><p>Replace an existing image across pages that use it. Images are resized and a private backup is saved. Use images you have permission to publish.</p><form method="get"><label>Image<select name="image" required><option value="">Choose an image</option><?php foreach($allowed as $key=>$path):?><option value="<?=esc($key)?>" <?=$selected===$key?'selected':''?>><?=esc($key)?></option><?php endforeach;?></select></label><button>Open image</button></form><?php if($error!==''):?><p class="error" role="alert"><?=esc($error)?></p><?php endif;if($notice!==''):?><p role="status"><?=esc($notice)?></p><?php endif;?><?php if($selected!==''&&$version!==''):?><img src="/preview/images/<?=esc($selected)?>?v=<?=esc($version)?>" alt="Current selected image"><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=esc((string)($_SESSION['csrf']??''))?>"><input type="hidden" name="image" value="<?=esc($selected)?>"><input type="hidden" name="version" value="<?=esc($version)?>"><label>Replacement image<input type="file" name="replacement" accept="image/jpeg,image/png,image/webp" required></label><button>Replace image</button></form><?php endif;?></main></body></html>
