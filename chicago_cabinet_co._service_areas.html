@@ -180,6 +180,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 }
 .luxe-mobile-actions { display:none; }
 </style>
+  <link rel="stylesheet" href="site-enhancements.css">
+  <script defer src="site-enhancements.js"></script>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -277,7 +279,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <div class="flex flex-col gap-gutter-sm max-w-prose">
               <p class="font-body text-body-lg text-on-surface-muted text-pretty" data-design-text-token="body-lg">
-                Planning kitchen cabinets, countertops, a full kitchen redesign or a bathroom remodel? From Glendale Heights, we serve Chicago and nearby suburbs. Share your address or ZIP code to confirm service availability.
+                Planning kitchen cabinets, countertops, a full kitchen redesign or a bathroom remodel? From Glendale Heights, we serve Chicago citywide · suburbs confirmed by ZIP. Share your address or ZIP code to confirm service availability.
               </p>
               <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
                 Coverage can vary depending on the service you need, including cabinet selection, delivery, measurements and installation.
@@ -310,17 +312,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
           <div class="lg:col-span-5 flex flex-col gap-gutter-md">
             <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
-              Making Your Kitchen Project Easier to Plan.
+              Making Your Kitchen or Bath Project Easier to Plan.
             </h2>
             <span class="w-12 h-px bg-primary" aria-hidden="true"></span>
           </div>
 
           <div class="lg:col-span-7 lg:border-l lg:border-outline-subtle lg:pl-gutter-xl flex flex-col gap-gutter-md max-w-prose">
             <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
-              Knowing whether a company serves your location is an important first step when planning a kitchen cabinet project.
+              Knowing whether a company serves your location is an important first step when planning a kitchen or bath project.
             </p>
             <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
-              At Chicago Luxe Kitchens and Baths, we want customers to understand where services are available before moving forward. Whether you&#39;re exploring cabinet options or planning a larger kitchen project, confirming the location and scope helps establish the right next step.
+              Chicago Luxe Kitchens and Baths serves Chicago citywide. For locations outside Chicago, share your ZIP code so we can confirm availability for your service and project scope.
             </p>
           </div>
         </div>
@@ -432,7 +434,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex items-start gap-gutter-md py-gutter-md lg:py-0 lg:pl-gutter-lg">
               <span class="material-symbols-outlined text-primary text-headline-md shrink-0" aria-hidden="true">construction</span>
               <div class="flex flex-col gap-gutter-xs">
-                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Complete Bathroom Remodeling</h3>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Complete Bathroom Redesign</h3>
                 <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">Discuss a complete bathroom remodeling project with our team.</p>
               </div>
             </div>
@@ -469,7 +471,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">grid_view</span>
                   <span class="font-body text-body-md font-medium text-on-surface" data-design-text-token="body-md">Chicago Service Areas</span>
                 </div>
-                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Chicago, IL — contact us to confirm your neighborhood</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Chicago citywide · suburbs confirmed by ZIP</span>
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-gutter-md">
@@ -545,7 +547,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <div class="flex flex-col gap-gutter-xs">
                   <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Installation Coverage</h3>
                   <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
-                    Installation availability may differ from cabinet purchasing or delivery coverage. Confirm the installation service area and project requirements before proceeding.
+                    Service availability outside Chicago is confirmed by ZIP code and project scope. The written estimate will clarify what is included in your project.
                   </p>
                 </div>
               </div>
@@ -583,7 +585,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <option value="Kitchen Cabinets" selected>Kitchen Cabinets</option>
                   <option value="Kitchen Countertops">Kitchen Countertops</option>
                   <option value="Complete Kitchen Redesign">Complete Kitchen Redesign</option>
-                  <option value="Complete Bathroom Remodeling">Complete Bathroom Remodeling</option>
+                  <option value="Complete Bathroom Redesign">Complete Bathroom Redesign</option>
                 </select>
               </div>
 
