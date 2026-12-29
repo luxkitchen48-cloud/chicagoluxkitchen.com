@@ -195,7 +195,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="chicago_cabinet_co._service_areas.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Service Areas</a>
           <a href="chicago_cabinet_co._frequently_asked_questions.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">FAQs</a>
           <a href="chicago_cabinet_co._contact.html" class="font-body text-body-sm xl:text-body-md text-on-surface border-b border-on-surface pb-gutter-xs whitespace-nowrap" data-design-text-token="body-md">Contact</a>
-        </nav>
+        <a href="blog.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Blog</a></nav>
 
         <!-- Header CTA & Mobile Menu Toggle -->
         <div class="flex items-center gap-gutter-sm shrink-0">
@@ -222,7 +222,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="chicago_cabinet_co._frequently_asked_questions.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">FAQs</a>
         <a href="chicago_cabinet_co._contact.html" class="font-body text-body-md font-medium text-on-surface py-gutter-xs">Contact</a>
         <a href="chicago_cabinet_co._contact.html#project-enquiry" class="mt-gutter-sm inline-flex items-center justify-center bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-xs font-label text-label-lg uppercase tracking-wider">REQUEST A QUOTE</a>
-      </nav>
+      <a href="blog.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Blog</a></nav>
     </header>
 
     <main id="top" class="flex-1">
@@ -356,7 +356,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <!-- Empty Project Enquiry Form -->
-            <form id="project-enquiry-form" class="pt-gutter-lg flex flex-col gap-gutter-xl" novalidate>
+            <div role="status" class="pt-gutter-lg border-t border-outline-subtle flex flex-col gap-gutter-sm">
+              <p class="font-body text-body-md text-on-surface-muted">Online enquiry submission is being connected to the private Hostinger database. This page is not submitting form details yet. Please call (331) 600-2536 to request a free estimate.</p>
+              <a href="tel:+13316002536" class="inline-flex self-start items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-xs font-label text-label-lg uppercase tracking-wider">Call (331) 600-2536</a>
+            </div>
+
+            <form id="project-enquiry-form" hidden method="post" class="pt-gutter-lg flex flex-col gap-gutter-xl" novalidate>
 
               <!-- FORM GROUP 01: Your Contact Details -->
               <fieldset class="flex flex-col gap-gutter-md">
