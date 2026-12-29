@@ -58,7 +58,7 @@ if (!$needs) {
     respond(422, ['success' => false, 'message' => 'Please select at least one service.']);
 }
 
-$configPath = dirname(__DIR__, 2) . '/private/hostinger-db.php';
+$configPath = dirname(__DIR__, 3) . '/private/hostinger-db.php';
 if (!is_file($configPath)) {
     respond(500, ['success' => false, 'message' => 'Form storage is not configured yet.']);
 }
@@ -75,7 +75,7 @@ try {
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ]);
     $statement = $pdo->prepare(
-        'INSERT INTO website_inquiries
+        'INSERT INTO staging_website_inquiries
         (full_name, email, phone, address, preferred_contact, zip_code, city, property_type, services, description, timeline, budget, consent)
         VALUES
         (:full_name, :email, :phone, :address, \'Either\', \'\', \'\', \'\', :services, :description, :timeline, \'\', 1)'
