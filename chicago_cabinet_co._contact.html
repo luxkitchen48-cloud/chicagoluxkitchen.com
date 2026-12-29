@@ -357,11 +357,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Empty Project Enquiry Form -->
             <div role="status" class="pt-gutter-lg border-t border-outline-subtle flex flex-col gap-gutter-sm">
-              <p class="font-body text-body-md text-on-surface-muted">Online enquiry submission is being connected to the private Hostinger database. This page is not submitting form details yet. Please call (331) 600-2536 to request a free estimate.</p>
-              <a href="tel:+13316002536" class="inline-flex self-start items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-xs font-label text-label-lg uppercase tracking-wider">Call (331) 600-2536</a>
+              <p class="font-body text-body-md text-on-surface-muted">Form preview: you can view the updated fields here, but this Vercel page is not connected to the Hostinger database and will not send submissions. The Hostinger site must be deployed and its database configured before the form can accept enquiries.</p>
             </div>
 
-            <form id="project-enquiry-form" hidden method="post" class="pt-gutter-lg flex flex-col gap-gutter-xl" novalidate>
+            <form id="project-enquiry-form" inert aria-disabled="true" method="post" class="pt-gutter-lg flex flex-col gap-gutter-xl" novalidate>
 
               <!-- FORM GROUP 01: Your Contact Details -->
               <fieldset class="flex flex-col gap-gutter-md">
@@ -449,7 +448,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">I agree to be contacted regarding my project enquiry.</span>
                 </label>
                 <p class="font-body text-body-sm text-on-surface-muted pl-gutter-lg text-pretty" data-design-text-token="body-sm">
-                  Please include the project ZIP code so we can confirm service coverage. Your information will be used to respond to your enquiry in accordance with our <a href="#privacy-section" class="underline text-on-surface hover:text-primary">Privacy Policy</a>.
+                  Please include your address so we can confirm service coverage. Your information will be used to respond to your enquiry in accordance with our <a href="#privacy-section" class="underline text-on-surface hover:text-primary">Privacy Policy</a>.
                 </p>
               </div>
 
@@ -460,11 +459,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
               <!-- Submission Button -->
               <div class="flex flex-col items-center gap-gutter-sm">
-                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-md rounded-xs font-label text-label-lg uppercase tracking-wider hover:bg-primary-dark transition-colors duration-state-change">
-                  <span data-design-text-token="label-lg">OPEN EMAIL TO SEND REQUEST</span>
+                <button type="submit" disabled data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-md rounded-xs font-label text-label-lg uppercase tracking-wider hover:bg-primary-dark transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">VIEW FORM DETAILS</span>
                   <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
                 </button>
-                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Fields marked with * are required. Your email app will open; review and send the message to complete your request.</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Fields marked with * are required. Form submissions are not enabled on this preview.</span>
               </div>
 
             </form>
