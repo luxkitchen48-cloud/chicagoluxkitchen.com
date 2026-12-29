@@ -24,14 +24,10 @@ function doPost(e) {
         'Full Name',
         'Email',
         'Phone',
-        'Preferred Contact',
-        'ZIP Code',
-        'City / Neighbourhood',
-        'Property Type',
+        'Address',
         'Project Needs',
         'Project Description',
         'Timeline',
-        'Budget',
         'Attached File Names',
         'Privacy Consent'
       ]);
@@ -42,14 +38,10 @@ function doPost(e) {
       data.fullName || '',
       data.email || '',
       data.phone || '',
-      data.preferredContact || '',
-      data.zipCode || '',
-      data.city || '',
-      data.propertyType || '',
+      data.address || '',
       data.needs || '',
       data.description || '',
       data.timeline || '',
-      data.budget || '',
       data.fileNames || '',
       data.consent ? 'Yes' : 'No'
     ]);
