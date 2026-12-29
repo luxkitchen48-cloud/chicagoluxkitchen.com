@@ -34,3 +34,22 @@ main section a[class*="rounded-xs"]:hover { border-color: #b38a45; }
   }
   #mobile-menu-toggle { display: none !important; }
 }
+
+/* Laptop header: prioritize visible primary links and a one-line brand. */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  header > div > a:first-child { max-width: 260px; }
+  header > div > a:first-child span:nth-child(2) { display: none !important; }
+  nav[aria-label="Primary"] {
+    display: flex !important;
+    gap: 12px !important;
+    min-width: 0;
+  }
+  nav[aria-label="Primary"] > a:nth-of-type(2),
+  nav[aria-label="Primary"] > a:nth-of-type(4),
+  nav[aria-label="Primary"] > a:nth-of-type(5),
+  nav[aria-label="Primary"] > a:nth-of-type(6),
+  nav[aria-label="Primary"] > a:nth-of-type(7) {
+    display: none !important;
+  }
+  #mobile-menu-toggle { display: none !important; }
+}
