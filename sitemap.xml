@@ -553,9 +553,10 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.chicagoluxekitchen.com/blog.html</loc>
+    <loc>https://chicagoluxekitchensandbaths.com/blog.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://chicagoluxekitchensandbaths.com/services.html</loc></url>
 </urlset>
