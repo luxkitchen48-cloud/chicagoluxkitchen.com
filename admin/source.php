@@ -14,7 +14,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  if(!is_string($csrf)||!isset($_SESSION['csrf'])||!hash_equals($_SESSION['csrf'],$csrf)){http_response_code(403);exit('Request expired. Reload and try again.');}
  try{
   $version=$_POST['version']??'';$source=$_POST['source']??'';
-  if($selected===''||!is_string($version)||!is_string($source)||$source===''||strlen($source)>300000||str_contains($source,"\\0"))throw new RuntimeException('Invalid file data.');
+  if($selected===''||!is_string($version)||!is_string($source)||$source===''||strlen($source)>300000||str_contains($source,chr(0)))throw new RuntimeException('Invalid file data.');
   $file=$root.'/'.$selected;if(!is_file($file)||is_link($file))throw new RuntimeException('File unavailable.');
   $h=fopen($file,'r+');if(!$h||!flock($h,LOCK_EX))throw new RuntimeException('Could not lock the file.');
   $original=stream_get_contents($h);
