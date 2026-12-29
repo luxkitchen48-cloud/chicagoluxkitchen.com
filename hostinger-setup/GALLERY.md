@@ -1,6 +1,6 @@
 # Gallery dashboard setup
 
-This code is staged for the Hostinger deployment and must not be enabled until it has been reviewed and tested. It adds a single administrator account and a completed-project gallery. It does not yet provide editing for the rest of the website or a lead management dashboard.
+This code is staged for the Hostinger deployment and must not be enabled until it has been reviewed and tested. It adds a single administrator account and a completed-project gallery. The dashboard also includes inquiry viewing, updating basic contact details, and deletion. It does not yet provide editing for the rest of the website.
 
 ## Requirements
 
@@ -9,7 +9,7 @@ This code is staged for the Hostinger deployment and must not be enabled until i
 - Import `gallery-schema.sql` into the existing website database once, after confirming the table names do not already exist.
 - Copy `admin-auth.example.php` to `private/admin-auth.php` outside `public_html`. Set the administrator email and a PHP `password_hash()` hash for a new, unique password. Never put a plaintext password or real hash in the repository.
 - Ensure PHP can write to `private/project-images`, with access limited to the hosting account. Images are re-encoded to JPEG before storage.
-- Deploy `admin/index.php`, `gallery.php`, `gallery.js`, and the revised inspiration page together. Before making them public, verify login and logout, session expiry, CSRF protection, upload limits, image display, create, edit, delete, and unauthorized access. Verify database backup and restore.
+- Deploy `admin/index.php`, `admin/inquiries.php`, `gallery.php`, `gallery.js`, and the revised inspiration page together. Before making them public, verify login and logout, session expiry, CSRF protection, upload limits, image display, gallery create, edit and delete, inquiry access, editing and deletion, and unauthorized access. Verify database backup and restore.
 - The account email is a dashboard username. It is not Google sign-in or Google account authentication.
 - The dashboard requires a securely provisioned password hash and has not yet been tested against the production database.
 
