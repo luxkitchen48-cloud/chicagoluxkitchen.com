@@ -78,7 +78,7 @@ try {
         'INSERT INTO website_inquiries
         (full_name, email, phone, address, preferred_contact, zip_code, city, property_type, services, description, timeline, budget, consent)
         VALUES
-        (:full_name, :email, :phone, :address, 'Either', '', '', '', :services, :description, :timeline, '', 1)'
+        (:full_name, :email, :phone, :address, \'Either\', \'\', \'\', \'\', :services, :description, :timeline, \'\', 1)'
     );
     $statement->execute([
         ':full_name' => $name,
