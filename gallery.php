@@ -11,7 +11,7 @@ try {
   if (!$id) { http_response_code(404); exit; }
   $q=$pdo->prepare('SELECT image_file FROM staging_gallery_projects WHERE id=?');$q->execute([$id]);$name=$q->fetchColumn();
   if (!is_string($name) || !preg_match('/^[a-f0-9]{48}\\.jpg$/D',$name) || !is_file($private.'/staging-project-images/'.$name)) { http_response_code(404); exit; }
-  header('Content-Type: image/jpeg'); header('Cache-Control: public, max-age=3600'); readfile($private.'/staging-project-images/'.$name); exit;
+  header('Content-Type: image/jpeg'); header('Cache-Control: no-store'); readfile($private.'/staging-project-images/'.$name); exit;
  }
  header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store');
  echo json_encode($pdo->query('SELECT id,title,location,description FROM staging_gallery_projects ORDER BY id DESC')->fetchAll(),JSON_UNESCAPED_SLASHES|JSON_INVALID_UTF8_SUBSTITUTE);
