@@ -45,7 +45,7 @@ $description = field('description', 5000);
 $timeline = field('timeline', 50);
 
 if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/^\d{5}(?:-\d{4})?$/', $zip)) {
-    respond(422, ['success' => false, 'message' => 'Please check your name, email, and ZIP code.']);
+    respond(422, ['success' => false, 'message' => 'Please check your name, email, and address.']);
 }
 
 $allowedNeeds = ['Kitchen Cabinets', 'Kitchen Countertops', 'Complete Kitchen Redesign', 'Complete Bathroom Redesign'];
@@ -88,7 +88,6 @@ try {
         ':services' => implode(', ', $needs),
         ':description' => $description,
         ':timeline' => $timeline,
-        ':budget' => $budget,
     ]);
     respond(201, ['success' => true]);
 } catch (Throwable $error) {
