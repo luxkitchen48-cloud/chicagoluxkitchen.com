@@ -353,7 +353,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-display-lg text-primary" aria-hidden="true">check_circle</span>
               <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Thank You for Getting in Touch.</h3>
               <p class="font-body text-body-md text-on-surface-muted max-w-prose text-pretty" data-design-text-token="body-md">
-                Your email app should open with your project details. Please review and send the email to complete your request. If no email app opens, contact luxkitchen48@gmail.com or call (331) 600-2536.
+                Your enquiry has been received and saved. We’ll use the contact details you provided to follow up about your project.
               </p>
               <button id="reset-form-btn" type="button" class="mt-gutter-sm inline-flex items-center justify-center border border-outline-strong text-on-surface bg-surface-card px-gutter-lg py-gutter-sm rounded-xs font-label text-label-lg uppercase tracking-wider hover:bg-surface-beige transition-colors duration-state-change">
                 <span data-design-text-token="label-lg">SUBMIT ANOTHER ENQUIRY</span>
@@ -361,7 +361,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <!-- Empty Project Enquiry Form -->
-            <form id="project-enquiry-form" class="pt-gutter-lg flex flex-col gap-gutter-xl" novalidate>
+            <form id="project-enquiry-form" action="api/submit.php" method="post" class="pt-gutter-lg flex flex-col gap-gutter-xl">
+
+              <!-- Spam honeypot: hidden from people, filled by some bots. -->
+              <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+                <label for="website">Leave this field empty</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
 
               <!-- FORM GROUP 01: Your Contact Details -->
               <fieldset class="flex flex-col gap-gutter-md">
@@ -475,16 +481,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </fieldset>
 
-              <p class="font-body text-body-sm text-on-surface-muted">After your email app opens, attach any photos or plans directly to your email before sending.</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Please do not include sensitive personal or financial information in the project description.</p>
 
               <!-- FORM GROUP 05: Privacy and Consent -->
               <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
                 <label class="inline-flex items-start gap-gutter-sm cursor-pointer">
-                  <input id="privacy-consent" type="checkbox" required class="mt-gutter-xs rounded-xs border-outline-subtle text-primary focus:ring-primary">
+                  <input id="privacy-consent" name="consent" value="yes" type="checkbox" required class="mt-gutter-xs rounded-xs border-outline-subtle text-primary focus:ring-primary">
                   <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">I agree to be contacted regarding my project enquiry.</span>
                 </label>
                 <p class="font-body text-body-sm text-on-surface-muted pl-gutter-lg text-pretty" data-design-text-token="body-sm">
-                  Please include the project ZIP code so we can confirm service coverage. Your information will be used to respond to your enquiry in accordance with our <a href="#privacy-section" class="underline text-on-surface hover:text-primary">Privacy Policy</a>.
+                  Please include the project ZIP code so we can confirm service coverage. Your enquiry details are stored in the business website database and used to respond to your request.
                 </p>
               </div>
 
@@ -496,10 +502,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <!-- Submission Button -->
               <div class="flex flex-col items-center gap-gutter-sm">
                 <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-md rounded-xs font-label text-label-lg uppercase tracking-wider hover:bg-primary-dark transition-colors duration-state-change">
-                  <span data-design-text-token="label-lg">OPEN EMAIL TO SEND REQUEST</span>
+                  <span data-design-text-token="label-lg">SEND PROJECT ENQUIRY</span>
                   <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
                 </button>
-                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Fields marked with * are required. Your email app will open; review and send the message to complete your request.</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Fields marked with * are required. Your enquiry will be stored with the business on its Hostinger account.</span>
               </div>
 
             </form>
@@ -806,6 +812,53 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
 
   </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('project-enquiry-form');
+      var success = document.getElementById('form-success-state');
+      var error = document.getElementById('form-error-msg');
+      var submit = form && form.querySelector('button[type="submit"]');
+      var reset = document.getElementById('reset-form-btn');
+      if (!form) return;
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        var selectedServices = form.querySelectorAll('input[name="needs"]:checked');
+        if (!selectedServices.length) {
+          error.textContent = 'Please select at least one service so we know what your project needs.';
+          error.hidden = false;
+          form.querySelector('input[name="needs"]').focus();
+          return;
+        }
+        error.hidden = true;
+        submit.disabled = true;
+        submit.querySelector('[data-design-text-token]').textContent = 'SENDING…';
+        try {
+          var response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }, credentials: 'same-origin' });
+          var result = await response.json();
+          if (!response.ok || !result.success) throw new Error(result.message || 'We could not save your enquiry.');
+          form.hidden = true;
+          success.hidden = false;
+          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          form.reset();
+        } catch (err) {
+          error.textContent = 'We could not submit your enquiry right now. Please try again, or call (331) 600-2536.';
+          error.hidden = false;
+          error.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } finally {
+          submit.disabled = false;
+          submit.querySelector('[data-design-text-token]').textContent = 'SEND PROJECT ENQUIRY';
+        }
+      });
+      if (reset) reset.addEventListener('click', function () {
+        success.hidden = true;
+        form.hidden = false;
+        form.reset();
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    })();
+  </script>
 
   <script>
     (function () {
