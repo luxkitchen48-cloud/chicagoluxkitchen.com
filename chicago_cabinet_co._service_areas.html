@@ -211,7 +211,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="chicago_cabinet_co._service_areas.html" class="font-body text-body-sm xl:text-body-md text-on-surface border-b border-on-surface pb-gutter-xs whitespace-nowrap" data-design-text-token="body-md">Service Areas</a>
           <a href="chicago_cabinet_co._frequently_asked_questions.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">FAQs</a>
           <a href="chicago_cabinet_co._contact.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Contact</a>
-        </nav>
+        <a href="blog.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Blog</a></nav>
 
         <!-- Header CTA & Mobile Menu Toggle -->
         <div class="flex items-center gap-gutter-sm shrink-0">
@@ -238,7 +238,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="chicago_cabinet_co._frequently_asked_questions.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">FAQs</a>
         <a href="chicago_cabinet_co._contact.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Contact</a>
         <a href="chicago_cabinet_co._contact.html#project-enquiry" class="mt-gutter-sm inline-flex items-center justify-center bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-xs font-label text-label-lg uppercase tracking-wider">REQUEST A QUOTE</a>
-      </nav>
+      <a href="blog.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Blog</a></nav>
     </header>
 
     <main id="top" class="flex-1">
@@ -577,35 +577,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </p>
             </div>
 
-            <form id="location-enquiry-form" class="flex flex-col gap-gutter-md">
-              <div class="flex flex-col gap-gutter-xs">
-                <label for="zip-code" class="font-body text-body-sm font-medium text-on-surface" data-design-text-token="body-sm">ZIP Code</label>
-                <input id="zip-code" name="zip_code" type="text" inputmode="numeric" placeholder="Enter your ZIP code" class="w-full bg-on-primary border border-outline-subtle rounded-xs px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
-              </div>
-
-              <div class="flex flex-col gap-gutter-xs">
-                <label for="service-needed" class="font-body text-body-sm font-medium text-on-surface" data-design-text-token="body-sm">What Do You Need?</label>
-                <select id="service-needed" name="service_needed" class="w-full bg-on-primary border border-outline-subtle rounded-xs px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
-                  <option value="Kitchen Cabinets" selected>Kitchen Cabinets</option>
-                  <option value="Kitchen Countertops">Kitchen Countertops</option>
-                  <option value="Complete Kitchen Redesign">Complete Kitchen Redesign</option>
-                  <option value="Complete Bathroom Redesign">Complete Bathroom Redesign</option>
-                </select>
-              </div>
-
-              <div class="flex flex-col gap-gutter-xs">
-                <label for="project-location" class="font-body text-body-sm font-medium text-on-surface" data-design-text-token="body-sm">Project Location</label>
-                <input id="project-location" name="project_location" type="text" placeholder="City or neighbourhood" class="w-full bg-on-primary border border-outline-subtle rounded-xs px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
-              </div>
-
-              <!-- COMPONENT: button-primary -->
-              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-md rounded-xs font-label text-label-lg uppercase tracking-wider hover:bg-primary-dark transition-colors duration-state-change">
-                <span data-design-text-token="label-lg">CONTINUE TO REQUEST</span>
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
-              </button>
-
-              <p id="form-feedback" hidden class="font-body text-body-sm text-primary font-medium" role="status"></p>
-            </form>
+            <div class="flex flex-col gap-gutter-md border-t border-outline-subtle pt-gutter-md">
+              <p class="font-body text-body-sm text-on-surface-muted">For an area check, enter your ZIP code in the project enquiry form. Your inquiry is stored through the Hostinger form endpoint.</p>
+              <a href="chicago_cabinet_co._contact.html#project-enquiry" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-md py-gutter-md rounded-xs font-label text-label-lg uppercase tracking-wider">Check Your Project Location</a>
+            </div>
 
             <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
               Not sure what information to provide? <a href="tel:+13316002536" class="text-on-surface font-medium underline">Contact our team</a> and we&#39;ll help you understand the next step.
