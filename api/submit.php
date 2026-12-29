@@ -40,10 +40,7 @@ function field(string $key, int $max): string {
 $name = field('fullName', 120);
 $email = field('email', 254);
 $phone = field('phone', 40);
-$preferred = field('preferredContact', 20);
-$zip = field('zipCode', 10);
-$city = field('city', 120);
-$property = field('propertyType', 40);
+$address = field('address', 255);
 $description = field('description', 5000);
 $timeline = field('timeline', 50);
 $budget = field('budget', 50);
@@ -60,10 +57,6 @@ if (!is_array($rawNeeds)) {
 $needs = array_values(array_unique(array_intersect($allowedNeeds, array_map('strval', $rawNeeds))));
 if (!$needs) {
     respond(422, ['success' => false, 'message' => 'Please select at least one service.']);
-}
-if (!in_array($preferred, ['Either', 'Phone', 'Email'], true)
-    || !in_array($property, ['Single-Family Home', 'Condo / Apartment', 'Townhouse', 'Other'], true)) {
-    respond(422, ['success' => false, 'message' => 'Please select valid contact and property options.']);
 }
 
 $configPath = dirname(__DIR__, 2) . '/private/hostinger-db.php';
@@ -84,18 +77,15 @@ try {
     ]);
     $statement = $pdo->prepare(
         'INSERT INTO website_inquiries
-        (full_name, email, phone, preferred_contact, zip_code, city, property_type, services, description, timeline, budget, consent)
+        (full_name, email, phone, address, preferred_contact, zip_code, city, property_type, services, description, timeline, budget, consent)
         VALUES
-        (:full_name, :email, :phone, :preferred_contact, :zip_code, :city, :property_type, :services, :description, :timeline, :budget, 1)'
+        (:full_name, :email, :phone, :address, 'Either', '', '', '', :services, :description, :timeline, '', 1)'
     );
     $statement->execute([
         ':full_name' => $name,
         ':email' => $email,
         ':phone' => $phone,
-        ':preferred_contact' => $preferred,
-        ':zip_code' => $zip,
-        ':city' => $city,
-        ':property_type' => $property,
+        ':address' => $address,
         ':services' => implode(', ', $needs),
         ':description' => $description,
         ':timeline' => $timeline,
