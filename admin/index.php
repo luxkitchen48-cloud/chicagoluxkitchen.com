@@ -3,6 +3,9 @@ declare(strict_types=1);
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
+ini_set('session.use_strict_mode', '1');
+ini_set('session.use_only_cookies', '1');
+session_name('CLK_ADMIN');
 session_set_cookie_params(['httponly'=>true,'secure'=>true,'samesite'=>'Strict','path'=>'/']);
 session_start();
 $private = dirname(__DIR__, 2) . '/private';
@@ -103,7 +106,7 @@ body{font:16px system-ui,sans-serif;color:#232820;background:#f5f3ee;margin:0}ma
 </style></head><body><main><h1>Project dashboard</h1>
 <?php if ($error!==''): ?><p class="error" role="alert"><?=esc($error)?></p><?php endif; ?>
 <?php if (!$logged): ?><form method="post"><h2>Sign in</h2><input type="hidden" name="csrf" value="<?=$csrf?>"><input type="hidden" name="action" value="login"><label>Email<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button>Sign in</button></form>
-<?php else: ?><form method="post"><input type="hidden" name="csrf" value="<?=$csrf?>"><input type="hidden" name="action" value="logout"><button>Sign out</button></form><p><a href="/admin/inquiries.php">Manage inquiries</a></p><h2>Completed projects</h2><p>Add photos of work your business completed. Project information appears in the public gallery.</p>
+<?php else: ?><form method="post"><input type="hidden" name="csrf" value="<?=$csrf?>"><input type="hidden" name="action" value="logout"><button>Sign out</button></form><p><a href="/admin/inquiries.php">Manage inquiries</a> · <a href="/admin/pages.php">Edit page text</a></p><h2>Completed projects</h2><p>Add photos of work your business completed. Project information appears in the public gallery.</p>
 <form method="post" enctype="multipart/form-data"><h2>Add a project</h2><input type="hidden" name="csrf" value="<?=$csrf?>"><input type="hidden" name="action" value="save"><label>Project title<input name="title" maxlength="120" required></label><label>Location (optional)<input name="location" maxlength="120"></label><label>Description (optional)<textarea name="description" maxlength="2000"></textarea></label><label>Project photo<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label><button>Add project</button></form>
 <?php foreach($projects as $p): ?><article><img src="/gallery.php?image=<?= (int)$p['id'] ?>" alt=""><h3><?=esc($p['title'])?></h3><p><?=esc($p['location'])?></p><details><summary>Edit project</summary><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=$csrf?>"><input type="hidden" name="action" value="save"><input type="hidden" name="id" value="<?=(int)$p['id']?>"><label>Title<input name="title" maxlength="120" required value="<?=esc($p['title'])?>"></label><label>Location<input name="location" maxlength="120" value="<?=esc($p['location'])?>"></label><label>Description<textarea name="description" maxlength="2000"><?=esc($p['description'])?></textarea></label><label>Replace photo (optional)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><button>Save changes</button></form></details><form method="post" onsubmit="return confirm('Delete this project?')"><input type="hidden" name="csrf" value="<?=$csrf?>"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?=(int)$p['id']?>"><button class="danger">Delete project</button></form></article><?php endforeach; endif; ?>
 </main></body></html>
