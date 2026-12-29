@@ -193,20 +193,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Desktop Navigation Links -->
         <nav aria-label="Primary" class="hidden lg:flex items-center gap-3 xl:gap-5 shrink-0">
           <a href="chicago_cabinet_co._homepage.html" class="font-body text-body-sm xl:text-body-md text-on-surface border-b border-on-surface pb-gutter-xs whitespace-nowrap" data-design-text-token="body-md">Home</a>
-          <div class="relative">
-            <button id="solutions-menu-btn" type="button" aria-expanded="false" aria-controls="solutions-dropdown" class="inline-flex items-center gap-gutter-xs font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">
-              <span data-design-text-token="body-md">Services</span>
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
-            </button>
-            <div id="solutions-dropdown" hidden class="absolute left-0 top-full mt-gutter-sm w-56 bg-surface-card border border-outline-subtle rounded-xs py-gutter-sm z-40">
-              <a href="services.html" class="block px-gutter-md py-gutter-sm font-body text-body-md text-on-surface hover:bg-surface-beige">All Services</a>
-              <a href="chicago_cabinet_co._cabinet_solutions.html" class="block px-gutter-md py-gutter-sm font-body text-body-md text-on-surface hover:bg-surface-beige">All Cabinet Solutions</a>
-              <a href="chicago_cabinet_co._cabinet_solutions.html#stock-cabinets" class="block px-gutter-md py-gutter-sm font-body text-body-md text-on-surface hover:bg-surface-beige">Stock Cabinets</a>
-              <a href="chicago_cabinet_co._cabinet_solutions.html#semi-custom-cabinets" class="block px-gutter-md py-gutter-sm font-body text-body-md text-on-surface hover:bg-surface-beige">Semi-Custom Cabinets</a>
-              <a href="chicago_cabinet_co._custom_kitchen_cabinets.html" class="block px-gutter-md py-gutter-sm font-body text-body-md text-on-surface hover:bg-surface-beige">Custom Cabinets</a>
-            </div>
-          </div>
-          <a href="chicago_cabinet_co._styles_finishes.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Styles &amp; Finishes</a>
+          <a href="services.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Services</a>
           <a href="chicago_cabinet_co._projects.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Design Inspiration</a>
           <a href="chicago_cabinet_co._our_process.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Our Process</a>
           <a href="chicago_cabinet_co._about_us.html" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">About Us</a>
@@ -233,9 +220,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <nav id="mobile-nav" aria-label="Mobile" hidden class="lg:hidden border-t border-outline-subtle bg-surface-card px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
         <a href="services.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Our Services</a>
         <a href="chicago_cabinet_co._homepage.html" class="font-body text-body-md font-medium text-on-surface py-gutter-xs">Home</a>
-        <a href="chicago_cabinet_co._cabinet_solutions.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Cabinet Solutions</a>
-        <a href="chicago_cabinet_co._custom_kitchen_cabinets.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Custom Kitchen Cabinets</a>
-        <a href="chicago_cabinet_co._styles_finishes.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Styles &amp; Finishes</a>
         <a href="chicago_cabinet_co._projects.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Design Inspiration</a>
         <a href="chicago_cabinet_co._our_process.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Our Process</a>
         <a href="chicago_cabinet_co._about_us.html" class="font-body text-body-md text-on-surface-muted py-gutter-xs">About Us</a>
@@ -730,28 +714,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      var solutionsBtn = document.getElementById('solutions-menu-btn');
-      var solutionsDropdown = document.getElementById('solutions-dropdown');
-      if (solutionsBtn && solutionsDropdown) {
-        solutionsBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          var isHidden = solutionsDropdown.hasAttribute('hidden');
-          if (isHidden) {
-            solutionsDropdown.removeAttribute('hidden');
-            solutionsBtn.setAttribute('aria-expanded', 'true');
-          } else {
-            solutionsDropdown.setAttribute('hidden', '');
-            solutionsBtn.setAttribute('aria-expanded', 'false');
-          }
-        });
-
-        document.addEventListener('click', function () {
-          if (!solutionsDropdown.hasAttribute('hidden')) {
-            solutionsDropdown.setAttribute('hidden', '');
-            solutionsBtn.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
     })();
   </script>
 
