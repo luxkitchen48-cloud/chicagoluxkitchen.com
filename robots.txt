@@ -6,5 +6,5 @@ Allow: /
 Disallow: /ZIP%20WEBSITE/
 Disallow: /ZIP WEBSITE/
 
-# XML Sitemap (update domain to your live production domain upon deployment)
-Sitemap: https://www.chicagolandluxekitchen.com/sitemap.xml
+# XML Sitemap
+Sitemap: https://chicagoluxekitchensandbaths.com/sitemap.xml
