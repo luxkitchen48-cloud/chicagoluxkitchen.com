@@ -3,6 +3,9 @@ declare(strict_types=1);
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
+ini_set('session.use_strict_mode', '1');
+ini_set('session.use_only_cookies', '1');
+session_name('CLK_ADMIN');
 session_set_cookie_params(['httponly'=>true,'secure'=>true,'samesite'=>'Strict','path'=>'/']);
 session_start();
 if (empty($_SESSION['authenticated']) || time()-(int)($_SESSION['last_activity'] ?? 0)>1800) {
