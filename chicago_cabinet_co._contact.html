@@ -400,19 +400,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-body text-body-sm font-medium text-on-surface" data-design-text-token="body-sm">What Do You Need? <span class="font-normal text-on-surface-muted">(Select all that apply)</span></span>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-lg gap-y-gutter-sm">
                     <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
-                      <input type="checkbox" name="needs" value="Kitchen Cabinets" class="rounded-xs border-outline-subtle text-primary focus:ring-primary">
+                      <input type="checkbox" name="needs[]" value="Kitchen Cabinets" class="rounded-xs border-outline-subtle text-primary focus:ring-primary">
                       <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Kitchen Cabinets</span>
                     </label>
                     <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
-                      <input type="checkbox" name="needs" value="Kitchen Countertops" class="rounded-xs border-outline-subtle text-primary focus:ring-primary">
+                      <input type="checkbox" name="needs[]" value="Kitchen Countertops" class="rounded-xs border-outline-subtle text-primary focus:ring-primary">
                       <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Kitchen Countertops</span>
                     </label>
                     <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
-                      <input type="checkbox" name="needs" value="Complete Kitchen Redesign" class="rounded-xs border-outline-subtle text-primary focus:ring-primary">
+                      <input type="checkbox" name="needs[]" value="Complete Kitchen Redesign" class="rounded-xs border-outline-subtle text-primary focus:ring-primary">
                       <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Complete Kitchen Redesign</span>
                     </label>
                     <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
-                      <input type="checkbox" name="needs" value="Complete Bathroom Redesign" class="rounded-xs border-outline-subtle text-primary focus:ring-primary">
+                      <input type="checkbox" name="needs[]" value="Complete Bathroom Redesign" class="rounded-xs border-outline-subtle text-primary focus:ring-primary">
                       <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Complete Bathroom Redesign</span>
                     </label>
                   </div>
@@ -784,11 +784,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       form.addEventListener('submit', async function (event) {
         event.preventDefault();
         if (!form.reportValidity()) return;
-        var selectedServices = form.querySelectorAll('input[name="needs"]:checked');
+        var selectedServices = form.querySelectorAll('input[name="needs[]"]:checked');
         if (!selectedServices.length) {
           error.textContent = 'Please select at least one service so we know what your project needs.';
           error.hidden = false;
-          form.querySelector('input[name="needs"]').focus();
+          form.querySelector('input[name="needs[]"]').focus();
           return;
         }
         error.hidden = true;
