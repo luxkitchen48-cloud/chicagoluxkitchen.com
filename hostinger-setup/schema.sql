@@ -4,6 +4,7 @@ CREATE TABLE website_inquiries (
   full_name VARCHAR(120) NOT NULL,
   email VARCHAR(254) NOT NULL,
   phone VARCHAR(40) NOT NULL DEFAULT '',
+  address VARCHAR(255) NOT NULL DEFAULT '',
   preferred_contact VARCHAR(20) NOT NULL DEFAULT 'Either',
   zip_code VARCHAR(10) NOT NULL,
   city VARCHAR(120) NOT NULL DEFAULT '',
