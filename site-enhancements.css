@@ -71,3 +71,20 @@ main section a[class*="rounded-xs"]:hover { border-color: #b38a45; }
   nav[aria-label="Primary"] > a:nth-of-type(7) { display: none !important; }
   #mobile-menu-toggle { display: inline-flex !important; }
 }
+
+
+/* Larger touch targets and a scrollable menu on phones and tablets. */
+@media (max-width: 1023px) {
+  #mobile-nav {
+    max-height: calc(100vh - 260px);
+    max-height: calc(100dvh - 260px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #mobile-nav > a { display: flex; align-items: center; min-height: 44px; }
+  .bg-surface-topbar a[href^="tel:"] { min-height: 40px; align-items: center; }
+  main a.inline-flex, main button { min-height: 44px; align-items: center; }
+  main a[href^="tel:"], main a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; }
+  #project-enquiry-form label.inline-flex { min-height: 44px; }
+  footer li > a { display: inline-flex; align-items: center; min-width: 44px; min-height: 40px; }
+}
