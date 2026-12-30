@@ -1,4 +1,4 @@
-# robots.txt for Chicagoland Luxe Kitchen
+# robots.txt for Chicago Luxe Kitchens and Baths
 User-agent: *
 Allow: /
 
