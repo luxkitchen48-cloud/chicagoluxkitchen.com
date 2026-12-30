@@ -10,6 +10,7 @@
 # Keep development and setup files out of public responses.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteRule ^preview(?:/.*)?$ / [R=301,L,NC]
   RewriteRule (^|/)(\.git|hostinger-setup)(/|$) - [F,L,NC]
 </IfModule>
 <FilesMatch "(^\.git|\.sql$|\.gs$|^README\.md$)">
