@@ -1,535 +1,174 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
+    <loc>https://chicagoluxekitchensandbaths.com/kitchen-countertops.html</loc>
+  </url>
+  <url>
+    <loc>https://chicagoluxekitchensandbaths.com/kitchen-remodeling.html</loc>
+  </url>
+  <url>
+    <loc>https://chicagoluxekitchensandbaths.com/bathroom-remodeling.html</loc>
+  </url>
+  <url>
     <loc>https://chicagoluxekitchensandbaths.com/chicago_cabinet_co._homepage.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-hero.webp</image:loc>
-      <image:title>Residential kitchen with warm white cabinetry, central wood and marble island, brass pendant lights, and natural daylight</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-2.webp</image:loc>
-      <image:title>Bright white residential kitchen with stock shaker cabinetry</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-3.webp</image:loc>
-      <image:title>Olive-green residential kitchen with semi-custom cabinetry</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-4.webp</image:loc>
-      <image:title>Warm natural-wood custom residential kitchen cabinetry</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-5.webp</image:loc>
-      <image:title>Natural Oak kitchen cabinet finish</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-6.webp</image:loc>
-      <image:title>Contemporary White kitchen cabinet finish</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-7.webp</image:loc>
-      <image:title>Olive Green kitchen cabinet finish</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-8.webp</image:loc>
-      <image:title>Warm Grey kitchen cabinet finish</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-9.webp</image:loc>
-      <image:title>Residential kitchen with warm cabinetry, farmhouse sink, and black-framed windows</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-10.webp</image:loc>
-      <image:title>Kitchen design inspiration with cream cabinetry and island</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-11.webp</image:loc>
-      <image:title>Custom stainless range hood flanked by olive-grey cabinetry</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-12.webp</image:loc>
-      <image:title>Custom solid wood drawer with built-in silverware organizer</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-13.webp</image:loc>
-      <image:title>Chicago downtown skyline along the lakefront</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-14.webp</image:loc>
-      <image:title>Residential kitchen marble island and warm cabinetry</image:title>
-    </image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-4.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-5.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-7.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-8.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-9.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-11.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-12.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-13.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/home-14.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://chicagoluxekitchensandbaths.com/chicago_cabinet_co._cabinet_solutions.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_1.png</image:loc>
-      <image:title>Contemporary residential kitchen featuring warm natural wood tall pantry cabinetry, off-white perimeter cabinets, and a central island</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_2.png</image:loc>
-      <image:title>Contemporary kitchen featuring muted olive-green semi-custom cabinetry</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_3.png</image:loc>
-      <image:title>Warm natural-wood residential kitchen with tailored custom cabinetry proportions</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_4.png</image:loc>
-      <image:title>Open natural wood kitchen cabinet drawer showing internal compartments and construction details</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_5.png</image:loc>
-      <image:title>Warm-white Shaker cabinet door detail</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_6.png</image:loc>
-      <image:title>Deep olive-green flat-panel cabinet door</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_7.png</image:loc>
-      <image:title>Natural white-oak cabinetry finish with visible wood grain</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_8.png</image:loc>
-      <image:title>Warm painted cabinet finish in soft neutral tone</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_9.png</image:loc>
-      <image:title>Open wooden pull-out drawer with practical internal compartments</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_10.png</image:loc>
-      <image:title>Kitchen corner cabinet showing an organised corner-storage system</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_11.png</image:loc>
-      <image:title>Tall wooden pantry cabinet with organised shelving</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_12.png</image:loc>
-      <image:title>Open drawer with internal dividers and accessory compartments</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_13.png</image:loc>
-      <image:title>Close-up of a brushed-brass cabinet handle mounted on warm cabinetry</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_14.png</image:loc>
-      <image:title>Close-up of cabinet hinges and functional hardware components</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_15.png</image:loc>
-      <image:title>Close-up of refined cabinet finishing details, edges and trims</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_16.png</image:loc>
-      <image:title>Bright contemporary residential kitchen with white cabinetry and island</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_17.png</image:loc>
-      <image:title>Warm natural-oak kitchen with matching cabinet finishes and natural daylight</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_18.png</image:loc>
-      <image:title>White cabinetry paired with muted olive-green lower cabinets and island</image:title>
-    </image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_1.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/inline-0.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_2.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_3.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_4.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_5.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_6.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_7.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_8.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_9.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_10.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_11.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_12.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_13.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_14.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_15.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_16.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_17.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/cabinet_solutions/image_18.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://chicagoluxekitchensandbaths.com/chicago_cabinet_co._custom_kitchen_cabinets.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_1.png</image:loc>
-      <image:title>Residential kitchen with warm natural wood tall pantry cabinets, off-white cabinetry, central island, and black-framed windows</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_2.png</image:loc>
-      <image:title>Sophisticated kitchen showcasing carefully proportioned custom cabinetry</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_3.png</image:loc>
-      <image:title>Cabinet door samples displaying white, natural oak and muted olive finishes</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_4.png</image:loc>
-      <image:title>Natural wood and cabinet material samples</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_5.png</image:loc>
-      <image:title>Open wooden kitchen drawer with organised internal compartments</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_6.png</image:loc>
-      <image:title>Architectural kitchen floor plans with measuring tape and natural wood cabinet samples</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_7.png</image:loc>
-      <image:title>Natural wood cabinet material with visible grain</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_8.png</image:loc>
-      <image:title>Painted warm-white and muted olive cabinet door samples</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_9.png</image:loc>
-      <image:title>Close-up of recessed-panel cabinet doors</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_10.png</image:loc>
-      <image:title>Detailed wooden drawer compartments and cabinet interior</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_11.png</image:loc>
-      <image:title>Tall olive-green kitchen cabinetry extending towards the ceiling</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_12.png</image:loc>
-      <image:title>Modern kitchen with integrated appliance cabinetry</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_13.png</image:loc>
-      <image:title>Open drawer with specialised storage and organisation features</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_14.png</image:loc>
-      <image:title>Close-up architectural photograph of detailed cabinet profiles and finishing</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_15.png</image:loc>
-      <image:title>Contemporary kitchen with natural oak cabinetry, tall pantry cabinets, and island</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_16.png</image:loc>
-      <image:title>Modern kitchen featuring muted olive-green cabinetry, white countertops, and island</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_17.png</image:loc>
-      <image:title>Residential kitchen featuring tall integrated storage and floor-to-ceiling cabinets</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_18.png</image:loc>
-      <image:title>Kitchen quotation document alongside cabinet material and wood samples</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_19.png</image:loc>
-      <image:title>Cabinet finish samples, kitchen floor plans, measuring tape, and natural wood materials</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_20.png</image:loc>
-      <image:title>Residential kitchen with natural wood cabinetry, island, and warm architectural lighting</image:title>
-    </image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_1.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_2.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_3.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_4.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_5.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_6.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_7.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_8.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_9.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_10.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_11.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_12.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_13.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_14.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_15.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_16.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_17.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_18.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_19.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/custom_kitchen_cabinets/image_20.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://chicagoluxekitchensandbaths.com/chicago_cabinet_co._styles_finishes.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_1.png</image:loc>
-      <image:title>Classic recessed-panel Shaker cabinet door in warm white</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_2.png</image:loc>
-      <image:title>Minimal flat-panel cabinet door in muted olive green</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_3.png</image:loc>
-      <image:title>Traditional raised-panel cabinet door in warm ivory</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_4.png</image:loc>
-      <image:title>Beaded Shaker cabinet door with delicate inner bead detailing</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_5.png</image:loc>
-      <image:title>Slim-framed recessed cabinet door in warm greige</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_6.png</image:loc>
-      <image:title>Contemporary geometric cabinet door in warm charcoal</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_7.png</image:loc>
-      <image:title>Warm-white painted residential kitchen cabinetry</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_8.png</image:loc>
-      <image:title>Natural oak kitchen cabinetry showing natural wood grain</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_9.png</image:loc>
-      <image:title>Pale Natural Oak cabinet finish sample</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_10.png</image:loc>
-      <image:title>Natural Oak finish sample</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_11.png</image:loc>
-      <image:title>Warm Walnut finish sample</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_12.png</image:loc>
-      <image:title>Muted Sage finish sample</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_13.png</image:loc>
-      <image:title>Dark Walnut finish sample</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_14.png</image:loc>
-      <image:title>Deep Grey finish sample</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_15.png</image:loc>
-      <image:title>Brushed brass cabinet handle</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_16.png</image:loc>
-      <image:title>Matte black cabinet handle</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_17.png</image:loc>
-      <image:title>Brushed nickel cabinet handle</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_18.png</image:loc>
-      <image:title>Integrated cabinet handle</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_19.png</image:loc>
-      <image:title>Kitchen with white upper cabinetry and natural oak lower cabinetry</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_20.png</image:loc>
-      <image:title>Kitchen with warm-white cabinets and muted olive-green island</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_21.png</image:loc>
-      <image:title>Selection of white, natural oak, muted olive, and warm grey cabinet finish samples with door profiles and hardware</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_22.png</image:loc>
-      <image:title>Warm contemporary kitchen interior with natural greenery and light cabinetry</image:title>
-    </image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/inline-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_1.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_2.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_3.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_4.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_5.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_6.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_7.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_8.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_9.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_10.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_11.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_12.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_13.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_14.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_15.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_16.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_17.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_18.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_19.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_20.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_21.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/styles_finishes/image_22.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://chicagoluxekitchensandbaths.com/chicago_cabinet_co._projects.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/802cd3a6a16d8d52b5392a3aac11d5a092d4e5e4.webp</image:loc>
-      <image:title>Conceptual modern kitchen featuring muted olive-green cabinetry, large island, light countertops, and black-framed windows</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/2cb77abe6be38934e0bfdadd617c6f6e0510410e.webp</image:loc>
-      <image:title>Contemporary white kitchen cabinetry with integrated appliances and natural daylight</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/61b8cf485f577b7710ec3e82ca416d42718c3324.webp</image:loc>
-      <image:title>Warm natural oak kitchen cabinetry with visible wood grain and minimal hardware</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/d2a6aa2193c7a8dc3e4180b1d34d6020e599b92e.webp</image:loc>
-      <image:title>Deep olive-green kitchen cabinetry with understated brass hardware</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/1fdadb6e23461aa0e2106e7ca143927c2ce57581.webp</image:loc>
-      <image:title>Warm-grey cabinet finishes in a residential kitchen</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/b8de2a8c391b3f9bc1cbfdd0ad5aa84dbc88509e.webp</image:loc>
-      <image:title>Two-tone kitchen featuring white cabinetry and natural wood island</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/b182cfed5b0ec6fe51eb300a24174657a88b792b.webp</image:loc>
-      <image:title>Organised wooden kitchen drawer interiors with pull-out storage compartments</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/7403fe70b1d84e1623585b8ddf68f82491488be0.webp</image:loc>
-      <image:title>Close-up of traditional cabinet door profiles</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/89e965c4d151e0f44be3bb4eed3d55a06a1be3a0.webp</image:loc>
-      <image:title>Natural wood samples and cabinet finish materials</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/1d7aa0b3630c70c8d6390a8f476f4afb5c46ea40.webp</image:loc>
-      <image:title>Close-up of cabinet drawers with brass hardware pulls</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/47c50d39327481f52859357806a8af6b4db1e341.webp</image:loc>
-      <image:title>Minimal contemporary white kitchen cabinetry</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/6f68ca4d599430d65a9869dad9957283daa80e52.webp</image:loc>
-      <image:title>Classic warm-white kitchen with traditional cabinet profiles</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/a54b8fbc4528e3e8146c0f121d16984645331b99.webp</image:loc>
-      <image:title>Natural wood kitchen with warm organic materials</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/ebbe5788fa011fb9d7f7a8dab78d1c5eb7fa310a.webp</image:loc>
-      <image:title>Contemporary kitchen featuring contrasting white and natural wood cabinets</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/579985ef37f1c1a2db76142a3c1d6df5df5a625f.webp</image:loc>
-      <image:title>Warm contemporary residential kitchen conceptual inspiration</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/3fe860eac1f92ea2bb860779b7b7253a40c5da16.webp</image:loc>
-      <image:title>Warm contemporary kitchen interior with natural greenery and light cabinetry</image:title>
-    </image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/inline-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/802cd3a6a16d8d52b5392a3aac11d5a092d4e5e4.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/2cb77abe6be38934e0bfdadd617c6f6e0510410e.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/61b8cf485f577b7710ec3e82ca416d42718c3324.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/d2a6aa2193c7a8dc3e4180b1d34d6020e599b92e.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/1fdadb6e23461aa0e2106e7ca143927c2ce57581.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/b8de2a8c391b3f9bc1cbfdd0ad5aa84dbc88509e.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/b182cfed5b0ec6fe51eb300a24174657a88b792b.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/7403fe70b1d84e1623585b8ddf68f82491488be0.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/89e965c4d151e0f44be3bb4eed3d55a06a1be3a0.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/1d7aa0b3630c70c8d6390a8f476f4afb5c46ea40.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/47c50d39327481f52859357806a8af6b4db1e341.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/6f68ca4d599430d65a9869dad9957283daa80e52.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/a54b8fbc4528e3e8146c0f121d16984645331b99.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/ebbe5788fa011fb9d7f7a8dab78d1c5eb7fa310a.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/579985ef37f1c1a2db76142a3c1d6df5df5a625f.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/3fe860eac1f92ea2bb860779b7b7253a40c5da16.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://chicagoluxekitchensandbaths.com/chicago_cabinet_co._our_process.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/our_process/image_1.png</image:loc>
-      <image:title>Homeowner couple reviewing kitchen cabinet door samples and layout drawings with a design specialist</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/our_process/image_2.png</image:loc>
-      <image:title>White, natural oak, warm beige, olive-green, and warm grey cabinet door samples</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/our_process/image_3.png</image:loc>
-      <image:title>Measuring tape, architectural kitchen drawings, and wood cabinet samples</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/our_process/image_4.png</image:loc>
-      <image:title>Cabinet project quote checklist beside wood finish samples</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/our_process/image_5.png</image:loc>
-      <image:title>Neatly organised cabinet packaging and components in a residential kitchen</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/our_process/image_6.png</image:loc>
-      <image:title>Kitchen plans, measuring tape, and natural wood cabinet samples</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/our_process/image_7.png</image:loc>
-      <image:title>Warm contemporary kitchen interior with natural greenery and light cabinetry</image:title>
-    </image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/our_process/image_1.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/inline-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/our_process/image_2.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/our_process/image_3.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/our_process/image_4.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/our_process/image_5.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/our_process/image_6.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/our_process/image_7.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://chicagoluxekitchensandbaths.com/chicago_cabinet_co._about_us.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/96de8e8d12c3f7c1ac0e3f687e1fc76102ee157a.webp</image:loc>
-      <image:title>Residential kitchen with warm white cabinetry, large black-framed windows, central island, pendant lights, and natural daylight</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/e1efc342bb2ed346ca04226677a6d000c8cbe7e9.webp</image:loc>
-      <image:title>Modern white kitchen cabinetry with range hood and marble backsplash</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/313b0b6ba53fb8b9f0107bd986bab1f844bb8c94.webp</image:loc>
-      <image:title>Dark olive-green kitchen cabinetry with brass hardware</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/b50e755c1d58df7eb79d7dda4d2ce06e97bd336e.webp</image:loc>
-      <image:title>Warm natural-wood kitchen cabinetry under a black-framed window</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/bc8644ac1fdc5ef823391ad830bb0fd0eab29c0c.webp</image:loc>
-      <image:title>Open solid wood kitchen cabinet drawer with organized compartments</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/6349a70bf0edb2cb5b7967bd20a0c923e9c1bb2c.webp</image:loc>
-      <image:title>Kitchen cabinet door and finish samples in natural oak, white painted, warm beige, muted olive-green, and grey</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/7a4e6a435b6c79c08784eabce245220db59b5e2d.webp</image:loc>
-      <image:title>Residential kitchen marble counter with potted green plant and warm cabinetry</image:title>
-    </image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/96de8e8d12c3f7c1ac0e3f687e1fc76102ee157a.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/e1efc342bb2ed346ca04226677a6d000c8cbe7e9.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/313b0b6ba53fb8b9f0107bd986bab1f844bb8c94.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/b50e755c1d58df7eb79d7dda4d2ce06e97bd336e.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/bc8644ac1fdc5ef823391ad830bb0fd0eab29c0c.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/6349a70bf0edb2cb5b7967bd20a0c923e9c1bb2c.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/7a4e6a435b6c79c08784eabce245220db59b5e2d.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://chicagoluxekitchensandbaths.com/chicago_cabinet_co._service_areas.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/572f3d23b922019aa50e22898a82a601ac09f608.webp</image:loc>
-      <image:title>Tree-lined Chicago residential neighborhood with brick townhouses, front steps, and natural daylight</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/ebbe5788fa011fb9d7f7a8dab78d1c5eb7fa310a.webp</image:loc>
-      <image:title>Residential kitchen with warm white cabinetry, marble island, brass pendant lights, and black-framed windows</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/579985ef37f1c1a2db76142a3c1d6df5df5a625f.webp</image:loc>
-      <image:title>Residential kitchen marble counter with potted green plant and warm cabinetry</image:title>
-    </image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/572f3d23b922019aa50e22898a82a601ac09f608.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/inline-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/ebbe5788fa011fb9d7f7a8dab78d1c5eb7fa310a.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/579985ef37f1c1a2db76142a3c1d6df5df5a625f.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://chicagoluxekitchensandbaths.com/chicago_cabinet_co._frequently_asked_questions.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_1.png</image:loc>
-      <image:title>Residential kitchen with warm white cabinets, island, black-framed windows, pendant lights, and natural daylight</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_2.png</image:loc>
-      <image:title>Contemporary white shaker kitchen cabinets with brass pulls</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_3.png</image:loc>
-      <image:title>Cabinet finish samples in natural oak, white, olive green, and warm grey</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_4.png</image:loc>
-      <image:title>Kitchen floor plans and measuring tape on a planning table</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_5.png</image:loc>
-      <image:title>Close-up of kitchen cabinet drawers, brass handles, and marble countertop</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_6.png</image:loc>
-      <image:title>Organized kitchen cabinet packaging boxes on pallets</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_7.png</image:loc>
-      <image:title>Cabinet installation tools and level on a kitchen countertop</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_8.png</image:loc>
-      <image:title>Clean residential kitchen countertop and warm cabinetry</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/homepage/image_10.png</image:loc>
-      <image:title>Warm residential kitchen with cream cabinetry and island</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/about_us/image_8.png</image:loc>
-      <image:title>Residential kitchen marble counter with potted green plant and warm cabinetry</image:title>
-    </image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_1.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_2.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_3.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_4.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_5.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_6.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_7.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/inline-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/frequently_asked_questions/image_8.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/homepage/image_10.png</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/about_us/image_8.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://chicagoluxekitchensandbaths.com/chicago_cabinet_co._contact.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/ebbe5788fa011fb9d7f7a8dab78d1c5eb7fa310a.webp</image:loc>
-      <image:title>Bright residential kitchen with warm white cabinetry, natural wood island, and soft daylight</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/3fe860eac1f92ea2bb860779b7b7253a40c5da16.webp</image:loc>
-      <image:title>Warm contemporary kitchen interior with natural greenery and light cabinetry</image:title>
-    </image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/inline-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/ebbe5788fa011fb9d7f7a8dab78d1c5eb7fa310a.webp</image:loc></image:image>
+    <image:image><image:loc>https://chicagoluxekitchensandbaths.com/images/optimized/3fe860eac1f92ea2bb860779b7b7253a40c5da16.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://chicagoluxekitchensandbaths.com/services.html</loc>
   </url>
   <url>
     <loc>https://chicagoluxekitchensandbaths.com/blog.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
-  <url><loc>https://chicagoluxekitchensandbaths.com/services.html</loc></url>
 </urlset>
