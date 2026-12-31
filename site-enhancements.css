@@ -95,3 +95,25 @@ header #mobile-nav > a[aria-current] {
   header .luxe-service-line { font-size:clamp(9px,2.75vw,11px); letter-spacing:0; line-height:1.35; }
   header .luxe-brand-name { font-size:clamp(17px,4.5vw,24px); }
 }
+
+/* Desktop page links sit on the right, beside the original brand lockup. */
+@media (min-width:1024px) {
+  header .luxe-header-row {
+    max-width:1680px;
+    grid-template-columns:minmax(224px,max-content) minmax(0,1fr);
+    grid-template-areas:"brand navigation" "brand actions";
+    column-gap:clamp(20px,2vw,36px); row-gap:8px;
+  }
+  header nav[aria-label="Primary"] {
+    border-top:0; padding-top:0; justify-content:flex-end; align-self:end;
+  }
+  header .luxe-header-actions { align-self:start; justify-self:end; }
+}
+@media (min-width:1280px) {
+  header .luxe-header-row {
+    grid-template-columns:minmax(224px,max-content) minmax(0,1fr) auto;
+    grid-template-areas:"brand navigation actions";
+    column-gap:clamp(18px,1.6vw,30px);
+  }
+  header nav[aria-label="Primary"],header .luxe-header-actions { align-self:center; }
+}
