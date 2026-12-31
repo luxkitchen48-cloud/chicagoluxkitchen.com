@@ -14,12 +14,75 @@
 # Keep development and setup files out of public responses.
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # Redirect the duplicate root/index URL to the established homepage canonical.
-  RewriteRule ^(?:index\.html)?$ /chicago_cabinet_co._homepage.html [R=301,L,NE]
+  # Never expose source, backup or include-only PHP helpers directly.
+  RewriteRule ^admin/(?:page-text-lib|metadata-lib)\.php$ - [F,L,NC]
+  RewriteRule (^|/)(?:private|ZIP(?:%20|[[:space:]])WEBSITE)(/|$) - [F,L,NC]
+
+  # Public canonical URLs. THE_REQUEST prevents redirects on internal filename rewrites.
+  RewriteCond %{THE_REQUEST} "\s/+index\.html(?:[?\s])" [NC]
+  RewriteRule ^index\.html$ https://chicagoluxekitchensandbaths.com/ [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+chicago_cabinet_co\._homepage\.html(?:[?\s])" [NC]
+  RewriteRule ^chicago_cabinet_co\._homepage\.html$ https://chicagoluxekitchensandbaths.com/ [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+chicago_cabinet_co\._cabinet_solutions\.html(?:[?\s])" [NC]
+  RewriteRule ^chicago_cabinet_co\._cabinet_solutions\.html$ https://chicagoluxekitchensandbaths.com/kitchen-cabinets [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+chicago_cabinet_co\._custom_kitchen_cabinets\.html(?:[?\s])" [NC]
+  RewriteRule ^chicago_cabinet_co\._custom_kitchen_cabinets\.html$ https://chicagoluxekitchensandbaths.com/custom-kitchen-cabinets [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+chicago_cabinet_co\._styles_finishes\.html(?:[?\s])" [NC]
+  RewriteRule ^chicago_cabinet_co\._styles_finishes\.html$ https://chicagoluxekitchensandbaths.com/cabinet-styles-finishes [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+chicago_cabinet_co\._projects\.html(?:[?\s])" [NC]
+  RewriteRule ^chicago_cabinet_co\._projects\.html$ https://chicagoluxekitchensandbaths.com/projects [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+chicago_cabinet_co\._our_process\.html(?:[?\s])" [NC]
+  RewriteRule ^chicago_cabinet_co\._our_process\.html$ https://chicagoluxekitchensandbaths.com/our-process [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+chicago_cabinet_co\._about_us\.html(?:[?\s])" [NC]
+  RewriteRule ^chicago_cabinet_co\._about_us\.html$ https://chicagoluxekitchensandbaths.com/about [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+chicago_cabinet_co\._service_areas\.html(?:[?\s])" [NC]
+  RewriteRule ^chicago_cabinet_co\._service_areas\.html$ https://chicagoluxekitchensandbaths.com/service-areas [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+chicago_cabinet_co\._frequently_asked_questions\.html(?:[?\s])" [NC]
+  RewriteRule ^chicago_cabinet_co\._frequently_asked_questions\.html$ https://chicagoluxekitchensandbaths.com/faq [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+chicago_cabinet_co\._contact\.html(?:[?\s])" [NC]
+  RewriteRule ^chicago_cabinet_co\._contact\.html$ https://chicagoluxekitchensandbaths.com/contact [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+services\.html(?:[?\s])" [NC]
+  RewriteRule ^services\.html$ https://chicagoluxekitchensandbaths.com/services [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+blog\.html(?:[?\s])" [NC]
+  RewriteRule ^blog\.html$ https://chicagoluxekitchensandbaths.com/blog [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+kitchen-countertops\.html(?:[?\s])" [NC]
+  RewriteRule ^kitchen-countertops\.html$ https://chicagoluxekitchensandbaths.com/kitchen-countertops [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+kitchen-remodeling\.html(?:[?\s])" [NC]
+  RewriteRule ^kitchen-remodeling\.html$ https://chicagoluxekitchensandbaths.com/kitchen-remodeling [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+bathroom-remodeling\.html(?:[?\s])" [NC]
+  RewriteRule ^bathroom-remodeling\.html$ https://chicagoluxekitchensandbaths.com/bathroom-remodeling [R=301,L,NE,NC]
+  RewriteCond %{THE_REQUEST} "\s/+privacy\.html(?:[?\s])" [NC]
+  RewriteRule ^privacy\.html$ https://chicagoluxekitchensandbaths.com/privacy [R=301,L,NE,NC]
+  RewriteRule ^(kitchen-cabinets|custom-kitchen-cabinets|cabinet-styles-finishes|projects|our-process|about|service-areas|faq|contact|services|blog|kitchen-countertops|kitchen-remodeling|bathroom-remodeling|privacy)/$ https://chicagoluxekitchensandbaths.com/$1 [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^www\.chicagoluxekitchensandbaths\.com$ [NC]
+  RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+  RewriteRule ^ https://chicagoluxekitchensandbaths.com%{REQUEST_URI} [R=301,L,NE]
+
+  # Internally serve the physical filenames used by the dashboard editor.
+  RewriteRule ^$ chicago_cabinet_co._homepage.html [L]
+  RewriteRule ^kitchen-cabinets$ chicago_cabinet_co._cabinet_solutions.html [L]
+  RewriteRule ^custom-kitchen-cabinets$ chicago_cabinet_co._custom_kitchen_cabinets.html [L]
+  RewriteRule ^cabinet-styles-finishes$ chicago_cabinet_co._styles_finishes.html [L]
+  RewriteRule ^projects$ chicago_cabinet_co._projects.html [L]
+  RewriteRule ^our-process$ chicago_cabinet_co._our_process.html [L]
+  RewriteRule ^about$ chicago_cabinet_co._about_us.html [L]
+  RewriteRule ^service-areas$ chicago_cabinet_co._service_areas.html [L]
+  RewriteRule ^faq$ chicago_cabinet_co._frequently_asked_questions.html [L]
+  RewriteRule ^contact$ chicago_cabinet_co._contact.html [L]
+  RewriteRule ^services$ services.html [L]
+  RewriteRule ^blog$ blog.html [L]
+  RewriteRule ^kitchen-countertops$ kitchen-countertops.html [L]
+  RewriteRule ^kitchen-remodeling$ kitchen-remodeling.html [L]
+  RewriteRule ^bathroom-remodeling$ bathroom-remodeling.html [L]
+  RewriteRule ^privacy$ privacy.html [L]
+
   RewriteRule ^preview(?:/.*)?$ / [R=301,L,NC]
   RewriteRule (^|/)(\.git|hostinger-setup)(/|$) - [F,L,NC]
 </IfModule>
 <FilesMatch "(^\.git|\.sql$|\.gs$|^README\.md$)">
+  Require all denied
+</FilesMatch>
+<FilesMatch "(?i)(^\.env(?:\..*)?$|\.(?:bak|backup|old|orig|zip|tar|gz|tgz|sql|log)$|(?:hostinger-db|admin-auth)\.php$)">
   Require all denied
 </FilesMatch>
 
