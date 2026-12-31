@@ -77,7 +77,7 @@
   RewriteRule ^privacy$ privacy.html [L]
 
   RewriteRule ^preview(?:/.*)?$ / [R=301,L,NC]
-  RewriteRule (^|/)(\.git|hostinger-setup)(/|$) - [F,L,NC]
+  RewriteRule (^|/)(\.git|\.github|hostinger-setup|tests)(/|$) - [F,L,NC]
 </IfModule>
 <FilesMatch "(^\.git|\.sql$|\.gs$|^README\.md$)">
   Require all denied
