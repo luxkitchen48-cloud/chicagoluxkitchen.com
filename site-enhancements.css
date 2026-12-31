@@ -95,3 +95,17 @@ header #mobile-nav > a[aria-current] {
   header .luxe-service-line { font-size:clamp(9px,2.75vw,11px); letter-spacing:0; line-height:1.35; }
   header .luxe-brand-name { font-size:clamp(17px,4.5vw,24px); }
 }
+
+/* Compact brand lockup: circular badge on the left, live name and service lines to its right. */
+.luxe-footer-logo { width:180px; height:90px; object-fit:cover; object-position:center; border-radius:2px; }
+@media (min-width:1024px) {
+  header .luxe-brand {
+    display:grid; grid-template-columns:84px minmax(0,1fr);
+    grid-template-areas:"badge name" "badge services";
+    column-gap:14px; row-gap:5px; align-items:center;
+  }
+  header .luxe-logo-horizontal { display:none; }
+  header .luxe-logo-badge { display:block; grid-area:badge; width:84px; height:84px; }
+  header .luxe-brand-name { display:block; grid-area:name; font-size:clamp(22px,2vw,28px); line-height:1.05; }
+  header .luxe-service-line { grid-area:services; margin-top:0; }
+}
