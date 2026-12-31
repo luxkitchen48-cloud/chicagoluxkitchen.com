@@ -35,9 +35,9 @@ jobs:
           sudo apache2ctl configtest
           sudo systemctl restart apache2
       - name: Lint PHP files
-        run: find admin api -type f -name '*.php' -print0 | xargs -0 -n 1 php -l && php -l gallery.php
+        run: find admin api -type f -name '*.php' -print0 | xargs -0 -n 1 php -l && php -l gallery.php && php -l guides.php
       - name: Test isolated dashboard page editing and rollback
-        run: php tests/editor-qa.php
+        run: php tests/editor-qa.php && php tests/cms-qa.php
       - name: Test canonical routes and protection
         run: node tests/http-qa.cjs
       - name: Install browser test tools
