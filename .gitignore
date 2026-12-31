@@ -8,3 +8,14 @@ desktop.ini
 .vscode/
 .idea/
 *.log
+
+# Private hosting configuration and backups
+/private/
+.env
+.env.*
+hostinger-db.php
+admin-auth.php
+*.sql.gz
+*.bak
+*.backup
+*.zip

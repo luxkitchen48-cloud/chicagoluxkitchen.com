@@ -19,65 +19,38 @@ main section a[class*="rounded-xs"]:hover { border-color: #b38a45; }
   header, a, button { transition-duration: 0.01ms !important; }
 }
 
-/* Keep a useful compact navigation visible on common laptop widths. */
-@media (min-width: 1200px) and (max-width: 1399px) {
-  nav[aria-label="Primary"] {
-    display: flex !important;
-    gap: 12px !important;
-    min-width: 0;
+/* Consistent brand, four visible service names, and ordered navigation. */
+.luxe-brand { min-width:0; flex:1 1 auto; }
+.luxe-service-line { display:block !important; max-width:100%; white-space:normal; line-height:1.3; }
+.luxe-header-actions { flex-shrink:0; }
+@media (min-width:1024px) {
+  header .luxe-header-row {
+    display:grid; grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"brand actions" "navigation navigation";
+    column-gap:24px; row-gap:10px; align-items:center;
+    padding-block:12px;
   }
-  nav[aria-label="Primary"] > a:nth-of-type(2),
-  nav[aria-label="Primary"] > a:nth-of-type(4),
-  nav[aria-label="Primary"] > a:nth-of-type(5),
-  nav[aria-label="Primary"] > a:nth-of-type(7) {
-    display: none !important;
+  header .luxe-brand { grid-area:brand; max-width:none; }
+  header .luxe-header-actions { grid-area:actions; justify-self:end; }
+  header nav[aria-label="Primary"] {
+    grid-area:navigation; display:flex !important; flex-wrap:wrap;
+    justify-content:flex-start; align-items:center; gap:6px clamp(12px,1.4vw,24px);
+    min-width:0; border-top:1px solid rgba(80,72,57,.15); padding-top:8px;
   }
-  #mobile-menu-toggle { display: none !important; }
+  header nav[aria-label="Primary"] > a { display:inline-flex !important; align-items:center; white-space:nowrap; padding-block:3px; }
+  header #mobile-menu-toggle, header #mobile-nav { display:none !important; }
 }
-
-/* Laptop header: prioritize visible primary links and a one-line brand. */
-@media (min-width: 1024px) and (max-width: 1399px) {
-  header > div > a:first-child { max-width: 260px; }
-  header > div > a:first-child span:nth-child(2) { display: none !important; }
-  nav[aria-label="Primary"] {
-    display: flex !important;
-    gap: 12px !important;
-    min-width: 0;
-  }
-  nav[aria-label="Primary"] > a:nth-of-type(2),
-  nav[aria-label="Primary"] > a:nth-of-type(4),
-  nav[aria-label="Primary"] > a:nth-of-type(5),
-  nav[aria-label="Primary"] > a:nth-of-type(6),
-  nav[aria-label="Primary"] > a:nth-of-type(7) {
-    display: none !important;
-  }
-  #mobile-menu-toggle { display: none !important; }
+@media (max-width:1023px) {
+  header .luxe-service-line { font-size:11px; letter-spacing:.025em; }
+  header #mobile-menu-toggle { display:inline-flex; min-width:44px; min-height:44px; }
+  header #mobile-nav:not([hidden]) { display:flex !important; gap:3px; padding-block:8px; }
 }
-
-/* Keep the full page list available from the laptop menu as well. */
-@media (min-width: 1024px) and (max-width: 1399px) {
-  #mobile-menu-toggle { display: inline-flex !important; }
-}
-
-/* The service link stays visible in the compact laptop navigation; the menu holds secondary pages. */
-@media (min-width: 1024px) and (max-width: 1399px) {
-  nav[aria-label="Primary"] { display: flex !important; gap: 12px !important; min-width: 0; }
-  nav[aria-label="Primary"] > a:nth-of-type(2),
-  nav[aria-label="Primary"] > a:nth-of-type(3),
-  nav[aria-label="Primary"] > a:nth-of-type(8) { display: inline-flex !important; }
-  nav[aria-label="Primary"] > a:nth-of-type(4),
-  nav[aria-label="Primary"] > a:nth-of-type(5),
-  nav[aria-label="Primary"] > a:nth-of-type(6),
-  nav[aria-label="Primary"] > a:nth-of-type(7) { display: none !important; }
-  #mobile-menu-toggle { display: inline-flex !important; }
-}
-
 
 /* Larger touch targets and a scrollable menu on phones and tablets. */
 @media (max-width: 1023px) {
   #mobile-nav {
-    max-height: calc(100vh - 260px);
-    max-height: calc(100dvh - 260px);
+    max-height: calc(100vh - 230px);
+    max-height: calc(100dvh - 230px);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -87,4 +60,38 @@ main section a[class*="rounded-xs"]:hover { border-color: #b38a45; }
   main a[href^="tel:"], main a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; }
   #project-enquiry-form label.inline-flex { min-height: 44px; }
   footer li > a { display: inline-flex; align-items: center; min-width: 44px; min-height: 40px; }
+}
+
+/* Approved horizontal lockup on large screens; compact badge + live brand name on small screens. */
+.luxe-logo-horizontal { display:none; width:224px; height:112px; object-fit:cover; object-position:center; border-radius:2px; }
+.luxe-logo-badge { display:block; width:52px; height:52px; object-fit:contain; border-radius:50%; }
+.luxe-footer-logo { width:94px; height:94px; object-fit:contain; border-radius:50%; margin-bottom:6px; }
+@media (min-width:1024px) {
+  header .luxe-brand { align-items:flex-start; gap:5px; }
+  header .luxe-logo-horizontal { display:block; }
+  header .luxe-logo-badge, header .luxe-brand-name { display:none; }
+}
+@media (max-width:1023px) {
+  header .luxe-brand { display:grid; grid-template-columns:52px minmax(0,1fr); column-gap:8px; row-gap:6px; align-items:center; }
+  header .luxe-brand-name { font-size:clamp(17px,4.7vw,24px); line-height:1.05; }
+  header .luxe-service-line { grid-column:1/-1; }
+}
+
+/* Explicit current-page/section indicators preserve location and accessibility. */
+header nav[aria-label="Primary"] > a[aria-current],
+header #mobile-nav > a[aria-current] {
+  color: #21211d !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: #a47c35;
+}
+
+/* Keep the approved business name and the four services in intentional two-line groups. */
+.luxe-brand-name-row, .luxe-service-row { display:block; }
+.luxe-brand-name-row, .luxe-service-line .luxe-service-row { white-space:nowrap; }
+@media (max-width:1023px) {
+  header .luxe-service-line { font-size:clamp(9px,2.75vw,11px); letter-spacing:0; line-height:1.35; }
+  header .luxe-brand-name { font-size:clamp(17px,4.5vw,24px); }
 }

@@ -17,6 +17,18 @@ if($root!==false && is_dir($root)) {
  }
  ksort($allowed);
 }
+// Distinguish the images referenced by public HTML from retained source/rollback copies.
+$activeImages=[];
+foreach(glob(dirname(__DIR__).'/*.html')?:[] as $pageFile){
+ $html=@file_get_contents($pageFile);
+ if(!is_string($html))continue;
+ foreach(array_keys($allowed) as $relative){
+  if(str_contains($html,'images/'.$relative))$activeImages[$relative]=true;
+ }
+}
+uksort($allowed,static function(string $a,string $b)use($activeImages):int{
+ return ((int)isset($activeImages[$b])<=>(int)isset($activeImages[$a]))?:strcmp($a,$b);
+});
 $selected=$_SERVER['REQUEST_METHOD']==='POST'?($_POST['image']??''):($_GET['image']??'');
 if(!is_string($selected)||!isset($allowed[$selected]))$selected='';
 $error='';$notice='';
@@ -45,7 +57,9 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   $target=$allowed[$selected];
   if(is_link($target)||!is_file($target)||!hash_equals($version,(string)hash_file('sha256',$target))){flock($lock,LOCK_UN);fclose($lock);throw new RuntimeException('Image changed. Reload before replacing it.');}
   $backup=$folder.'/'.gmdate('Ymd-His').'-'.bin2hex(random_bytes(6)).'-'.basename($target);
-  if(!copy($target,$backup)){flock($lock,LOCK_UN);fclose($lock);throw new RuntimeException('Backup failed. Image was not changed.');}
+  if(!copy($target,$backup)||!hash_equals($version,(string)hash_file('sha256',$backup))||!chmod($backup,0600)){flock($lock,LOCK_UN);fclose($lock);throw new RuntimeException('Backup verification failed. Image was not changed.');}
+  $manifest=json_encode(['version'=>1,'target'=>$selected,'backup'=>basename($backup),'sha256'=>$version,'created_at'=>gmdate(DATE_ATOM)],JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+  if(file_put_contents($backup.'.json',$manifest,LOCK_EX)!==strlen($manifest)||!chmod($backup.'.json',0600)){flock($lock,LOCK_UN);fclose($lock);throw new RuntimeException('Could not record the backup path and checksum. Image was not changed.');}
   $tmp=tempnam(dirname($target),'.image-');
   if(!$tmp||file_put_contents($tmp,$data,LOCK_EX)!==strlen($data)||!rename($tmp,$target)){if($tmp&&is_file($tmp))@unlink($tmp);flock($lock,LOCK_UN);fclose($lock);throw new RuntimeException('Could not save the image.');}
   chmod($target,0644);flock($lock,LOCK_UN);fclose($lock);
@@ -54,4 +68,4 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 }
 $version=$selected!==''?(string)hash_file('sha256',$allowed[$selected]):'';
 ?>
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edit website images</title><style>body{font:16px system-ui;background:#f5f3ee;color:#232820}main{max-width:800px;margin:auto;padding:24px}form{background:white;padding:20px;margin:16px 0;border:1px solid #ddd}label{display:block;margin:15px 0}select,input{box-sizing:border-box;width:100%;padding:10px;font:inherit}button{padding:10px;background:#394632;color:white;border:0;border-radius:4px;font:inherit}.error{color:#8b302b}img{display:block;max-width:100%;max-height:340px}</style></head><body><main><a href="/admin/">Back to dashboard</a><h1>Edit website images</h1><p>Replace an existing image across pages that use it. Images are resized and a private backup is saved. Use images you have permission to publish.</p><form method="get"><label>Image<select name="image" required><option value="">Choose an image</option><?php foreach($allowed as $key=>$path):?><option value="<?=esc($key)?>" <?=$selected===$key?'selected':''?>><?=esc($key)?></option><?php endforeach;?></select></label><button>Open image</button></form><?php if($error!==''):?><p class="error" role="alert"><?=esc($error)?></p><?php endif;if($notice!==''):?><p role="status"><?=esc($notice)?></p><?php endif;?><?php if($selected!==''&&$version!==''):?><img src="/images/<?=esc($selected)?>?v=<?=esc($version)?>" alt="Current selected image"><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=esc((string)($_SESSION['csrf']??''))?>"><input type="hidden" name="image" value="<?=esc($selected)?>"><input type="hidden" name="version" value="<?=esc($version)?>"><label>Replacement image<input type="file" name="replacement" accept="image/jpeg,image/png,image/webp" required></label><button>Replace image</button></form><?php endif;?></main></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edit website images</title><style>body{font:16px system-ui;background:#f5f3ee;color:#232820}main{max-width:800px;margin:auto;padding:24px}form{background:white;padding:20px;margin:16px 0;border:1px solid #ddd}label{display:block;margin:15px 0}select,input{box-sizing:border-box;width:100%;padding:10px;font:inherit}button{padding:10px;background:#394632;color:white;border:0;border-radius:4px;font:inherit}.error{color:#8b302b}img{display:block;max-width:100%;max-height:340px}</style></head><body><main><a href="/admin/">Back to dashboard</a><h1>Edit website images</h1><p>Choose an image marked “used on website” to update visible pages. Older artwork is retained for rollback. Images are resized and a private backup is saved. Use images you have permission to publish.</p><form method="get"><label>Image<select name="image" required><option value="">Choose an image</option><?php foreach($allowed as $key=>$path):?><option value="<?=esc($key)?>" <?=$selected===$key?'selected':''?>><?=esc($key)?><?=isset($activeImages[$key])?' (used on website)':' (retained source / not referenced)'?></option><?php endforeach;?></select></label><button>Open image</button></form><?php if($error!==''):?><p class="error" role="alert"><?=esc($error)?></p><?php endif;if($notice!==''):?><p role="status"><?=esc($notice)?></p><?php endif;?><?php if($selected!==''&&$version!==''):?><img src="/images/<?=esc($selected)?>?v=<?=esc($version)?>" alt="Current selected image"><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?=esc((string)($_SESSION['csrf']??''))?>"><input type="hidden" name="image" value="<?=esc($selected)?>"><input type="hidden" name="version" value="<?=esc($version)?>"><label>Replacement image<input type="file" name="replacement" accept="image/jpeg,image/png,image/webp" required></label><button>Replace image</button></form><?php endif;?></main></body></html>
