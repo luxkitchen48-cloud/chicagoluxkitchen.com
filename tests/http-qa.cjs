@@ -1,4 +1,4 @@
-const assert=require("node:assert/strict");
+const assert=require("node:assert/strict"),http=require("node:http");
 const base="http://127.0.0.1",host="chicagoluxekitchensandbaths.com";
 const legacy={
  "/index.html":"/","/chicago_cabinet_co._homepage.html":"/","/chicago_cabinet_co._cabinet_solutions.html":"/kitchen-cabinets",
@@ -8,7 +8,13 @@ const legacy={
  "/chicago_cabinet_co._frequently_asked_questions.html":"/faq","/chicago_cabinet_co._contact.html":"/contact",
  "/services.html":"/services","/blog.html":"/blog","/kitchen-countertops.html":"/kitchen-countertops",
  "/kitchen-remodeling.html":"/kitchen-remodeling","/bathroom-remodeling.html":"/bathroom-remodeling","/privacy.html":"/privacy"};
-async function get(path,options={}) {return fetch(base+path,{redirect:"manual",headers:{Host:host,...options.headers},...options});}
+function get(path,options={}) {
+ return new Promise((resolve,reject)=>{
+  const req=http.request(base+path,{method:options.method||"GET",headers:{Host:host,...options.headers}},res=>{
+   const chunks=[];res.on("data",c=>chunks.push(c));res.on("end",()=>resolve({status:res.statusCode,headers:{get:k=>res.headers[k.toLowerCase()]||null},text:async()=>Buffer.concat(chunks).toString("utf8")}));
+  });req.on("error",reject);req.end(options.body||undefined);
+ });
+}
 (async()=>{
  const urls=[...new Set(Object.values(legacy))];
  for(const path of urls){const r=await get(path);assert.equal(r.status,200,path);const html=await r.text();assert.match(html,new RegExp('rel="canonical" href="https://'+host.replaceAll('.','\\.')+path.replaceAll('/','\\/')+'"'));console.log('canonical',path,r.status);}
@@ -16,7 +22,7 @@ async function get(path,options={}) {return fetch(base+path,{redirect:"manual",h
  const w=await get("/services?qa=1",{headers:{Host:"www."+host}});assert.equal(w.status,301);assert.equal(w.headers.get("location"),"https://"+host+"/services?qa=1");
  for(const path of urls.filter(x=>x!=="/")){const r=await get(path+"/");assert.equal(r.status,301,path);assert.equal(r.headers.get("location"),"https://"+host+path);}
  for(const path of ["/admin/images.php","/admin/inquiries.php","/admin/metadata.php","/admin/pages.php","/admin/source.php"]){const r=await get(path);assert.equal(r.status,302,path);assert.equal(r.headers.get("location"),"/admin/");assert.match(r.headers.get("x-robots-tag")||"",/noindex/);}
- for(const path of ["/admin/page-text-lib.php","/admin/metadata-lib.php","/hostinger-setup/schema.sql","/.git/HEAD","/.github/workflows/website-qa.yml","/tests/http-qa.cjs"]){const r=await get(path);assert.equal(r.status,403,path);}
+ for(const path of ["/admin/page-text-lib.php","/admin/metadata-lib.php","/admin/file-editor-lib.php","/hostinger-setup/schema.sql","/.git/HEAD","/.github/workflows/website-qa.yml","/tests/http-qa.cjs"]){const r=await get(path);assert.equal(r.status,403,path);}
  const sitemap=await get("/sitemap.xml");assert.equal(sitemap.status,200);assert.equal((await sitemap.text()).match(/<loc>/g).length,15);
  const robots=await get("/robots.txt");assert.equal(robots.status,200);assert.match(await robots.text(),/Sitemap: https:\/\/chicagoluxekitchensandbaths\.com\/sitemap.xml/);
  assert.equal((await get("/api/submit.php")).status,405);assert.equal((await get("/this-page-does-not-exist-qa")).status,404);

@@ -57,7 +57,9 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   $target=$allowed[$selected];
   if(is_link($target)||!is_file($target)||!hash_equals($version,(string)hash_file('sha256',$target))){flock($lock,LOCK_UN);fclose($lock);throw new RuntimeException('Image changed. Reload before replacing it.');}
   $backup=$folder.'/'.gmdate('Ymd-His').'-'.bin2hex(random_bytes(6)).'-'.basename($target);
-  if(!copy($target,$backup)){flock($lock,LOCK_UN);fclose($lock);throw new RuntimeException('Backup failed. Image was not changed.');}
+  if(!copy($target,$backup)||!hash_equals($version,(string)hash_file('sha256',$backup))||!chmod($backup,0600)){flock($lock,LOCK_UN);fclose($lock);throw new RuntimeException('Backup verification failed. Image was not changed.');}
+  $manifest=json_encode(['version'=>1,'target'=>$selected,'backup'=>basename($backup),'sha256'=>$version,'created_at'=>gmdate(DATE_ATOM)],JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+  if(file_put_contents($backup.'.json',$manifest,LOCK_EX)!==strlen($manifest)||!chmod($backup.'.json',0600)){flock($lock,LOCK_UN);fclose($lock);throw new RuntimeException('Could not record the backup path and checksum. Image was not changed.');}
   $tmp=tempnam(dirname($target),'.image-');
   if(!$tmp||file_put_contents($tmp,$data,LOCK_EX)!==strlen($data)||!rename($tmp,$target)){if($tmp&&is_file($tmp))@unlink($tmp);flock($lock,LOCK_UN);fclose($lock);throw new RuntimeException('Could not save the image.');}
   chmod($target,0644);flock($lock,LOCK_UN);fclose($lock);

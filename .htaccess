@@ -15,7 +15,7 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   # Never expose source, backup or include-only PHP helpers directly.
-  RewriteRule ^admin/(?:page-text-lib|metadata-lib)\.php$ - [F,L,NC]
+  RewriteRule ^admin/(?:page-text-lib|metadata-lib|file-editor-lib)\.php$ - [F,L,NC]
   RewriteRule (^|/)(?:private|ZIP(?:%20|[[:space:]])WEBSITE)(/|$) - [F,L,NC]
 
   # Public canonical URLs. THE_REQUEST prevents redirects on internal filename rewrites.

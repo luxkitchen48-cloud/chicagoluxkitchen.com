@@ -10,7 +10,7 @@ session_set_cookie_params(['httponly'=>true,'secure'=>true,'samesite'=>'Strict',
 session_start();
 if (empty($_SESSION['authenticated']) || time()-(int)($_SESSION['last_activity']??0)>1800) { $_SESSION=[];session_destroy();header('Location: /admin/');exit; }
 $_SESSION['last_activity']=time();
-require __DIR__.'/page-text-lib.php';
+require __DIR__.'/page-text-lib.php';require __DIR__.'/file-editor-lib.php';
 $pages=[
  'chicago_cabinet_co._homepage.html'=>'Home',
  'services.html'=>'Services',
@@ -37,17 +37,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
   $values=$_POST['text']??null;$expected=$_POST['version']??'';
   if (!is_array($values) || !is_string($expected) || !preg_match('/^[a-f0-9]{64}$/D',$expected)) throw new RuntimeException('Invalid page data.');
   $file=$root.'/'.$selected;
-  if (!is_file($file) || is_link($file)) throw new RuntimeException('This page is unavailable.');
-  $handle=fopen($file,'r+');
-  if (!$handle || !flock($handle,LOCK_EX)) throw new RuntimeException('Could not lock the page.');
-  $original=stream_get_contents($handle);
-  if (!is_string($original) || !hash_equals($expected,hash('sha256',$original))) {flock($handle,LOCK_UN);fclose($handle);throw new RuntimeException('The page changed since you opened it. Reload before editing.');}
-  $updated=apply_editable_blocks($original,$values);
-  $folder=$private.'/page-backups';
-  if ((!is_dir($folder) && !mkdir($folder,0700,true) && !is_dir($folder)) || file_put_contents($folder.'/'.$selected.'.'.gmdate('Ymd-His').'.'.bin2hex(random_bytes(4)).'.bak',$original,LOCK_EX)===false) {flock($handle,LOCK_UN);fclose($handle);throw new RuntimeException('Could not create a backup; no changes were saved.');}
-  rewind($handle);
-  if (fwrite($handle,$updated)!==strlen($updated) || !ftruncate($handle,strlen($updated))) {flock($handle,LOCK_UN);fclose($handle);throw new RuntimeException('The page could not be saved completely. Restore the private backup before publishing.');}
-  fflush($handle);flock($handle,LOCK_UN);fclose($handle);
+  save_editor_file($file,$private.'/page-backups',$expected,static fn(string $original):string=>apply_editable_blocks($original,$values));
   $notice='Text saved. The previous version was backed up.';
  } catch (RuntimeException $e) {$error=$e->getMessage();}
    catch (Throwable $e) {error_log('Page editor failed');$error='The page could not be saved.';}
