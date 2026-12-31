@@ -61,3 +61,18 @@ main section a[class*="rounded-xs"]:hover { border-color: #b38a45; }
   #project-enquiry-form label.inline-flex { min-height: 44px; }
   footer li > a { display: inline-flex; align-items: center; min-width: 44px; min-height: 40px; }
 }
+
+/* Approved horizontal lockup on large screens; compact badge + live brand name on small screens. */
+.luxe-logo-horizontal { display:none; width:224px; height:112px; object-fit:cover; object-position:center; border-radius:2px; }
+.luxe-logo-badge { display:block; width:52px; height:52px; object-fit:contain; border-radius:50%; }
+.luxe-footer-logo { width:94px; height:94px; object-fit:contain; border-radius:50%; margin-bottom:6px; }
+@media (min-width:1024px) {
+  header .luxe-brand { align-items:flex-start; gap:5px; }
+  header .luxe-logo-horizontal { display:block; }
+  header .luxe-logo-badge, header .luxe-brand-name { display:none; }
+}
+@media (max-width:1023px) {
+  header .luxe-brand { display:grid; grid-template-columns:52px minmax(0,1fr); column-gap:8px; row-gap:6px; align-items:center; }
+  header .luxe-brand-name { font-size:clamp(17px,4.7vw,24px); line-height:1.05; }
+  header .luxe-service-line { grid-column:1/-1; }
+}

@@ -16,6 +16,11 @@ for(const width of [360,390,768,1024,1280,1440,1920]){
   const r=await page.goto(base+path,{waitUntil:"load"});assert.equal(r.status(),200,path);
   await page.waitForTimeout(120);
   const metrics=await page.evaluate(()=>({lcp:Math.round(window.__qa.lcp),cls:Math.round(window.__qa.cls*1000)/1000,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,h1:document.querySelector("h1")?.textContent?.trim(),broken:[...document.images].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.src),load:Math.round(performance.getEntriesByType("navigation")[0].loadEventEnd)}));
+  assert.equal(await page.locator('link[rel="icon"][sizes="48x48"]').getAttribute("href"),"/images/brand/favicon-48.png",path+" favicon");
+  const logo=page.locator(width>=1024?".luxe-logo-horizontal":".luxe-logo-badge");
+  assert.ok(await logo.isVisible(),width+" "+path+" logo");
+  assert.ok(await logo.evaluate(i=>i.complete&&i.naturalWidth>0),path+" brand loaded");
+  assert.ok(await page.locator(".luxe-footer-logo").count(),path+" footer brand");
   const tagline=page.locator(".luxe-service-line");assert.ok(await tagline.isVisible(),width+" "+path+" service tagline");
   const tagText=await tagline.innerText();for(const label of ["KITCHEN CABINETS","COUNTERTOPS","KITCHEN REMODELING","BATHROOM REMODELING"])assert.ok(tagText.includes(label),path+" missing "+label);
   const desired=["/","/services","/projects","/our-process","/about","/service-areas","/faq","/blog","/contact"];
