@@ -89,6 +89,24 @@ try {
         ':description' => $description,
         ':timeline' => $timeline,
     ]);
+    // The inquiry is already saved. An email failure must never cause a
+    // customer to retry the form and create duplicate database records.
+    try {
+        $recipient = 'info@chicagoluxekitchensandbaths.com';
+        $subject = 'New website estimate inquiry';
+        $message = "A new estimate inquiry was saved to your website.\n\n"
+            . "Sign in to review it: https://chicagoluxekitchensandbaths.com/admin/inquiries.php\n";
+        // Fixed recipient, sender and body: no visitor-provided content or
+        // customer details are included or exposed in the notification.
+        $headers = "From: Chicago Luxe Kitchens and Baths <info@chicagoluxekitchensandbaths.com>\r\n"
+            . "MIME-Version: 1.0\r\n"
+            . "Content-Type: text/plain; charset=UTF-8";
+        if (!function_exists('mail') || !@mail($recipient, $subject, $message, $headers)) {
+            error_log('Website enquiry saved; notification could not be sent.');
+        }
+    } catch (Throwable $notificationError) {
+        error_log('Website enquiry saved; notification could not be sent.');
+    }
     respond(201, ['success' => true]);
 } catch (Throwable $error) {
     error_log('Website enquiry could not be stored.');
