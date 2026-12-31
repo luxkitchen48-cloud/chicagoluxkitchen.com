@@ -26,6 +26,15 @@ for(const width of [360,390,768,1024,1280,1440,1920]){
   const desired=["/","/services","/projects","/our-process","/about","/service-areas","/faq","/blog","/contact"];
   assert.deepEqual(await page.locator('nav[aria-label="Primary"] > a').evaluateAll(x=>x.map(a=>a.getAttribute("href"))),desired,path+" desktop nav order");
   assert.deepEqual(await page.locator("#mobile-nav > a").evaluateAll(x=>x.map(a=>a.getAttribute("href"))),[...desired,"/contact#project-enquiry"],path+" mobile nav order");
+  const servicePaths=["/kitchen-cabinets","/custom-kitchen-cabinets","/cabinet-styles-finishes","/kitchen-countertops","/kitchen-remodeling","/bathroom-remodeling"];
+  const active=path==="/privacy"?null:servicePaths.includes(path)?"/services":path==="/guides"?"/blog":path;
+  const kind=servicePaths.includes(path)||path==="/guides"?"location":"page";
+  for(const nav of ['nav[aria-label="Primary"]','#mobile-nav']){
+    const marker=page.locator(nav+' > a[aria-current]');
+    assert.equal(await marker.count(),active?1:0,width+" "+path+" active nav count");
+    if(active){assert.equal(await marker.getAttribute("href"),active,path+" active nav link");assert.equal(await marker.getAttribute("aria-current"),kind,path+" active nav semantics");}
+  }
+  if(active&&width>=1024){const style=await page.locator('nav[aria-label="Primary"] > a[aria-current]').evaluate(a=>({dec:getComputedStyle(a).textDecorationLine,weight:Number(getComputedStyle(a).fontWeight)}));assert.ok(style.dec.includes("underline")&&style.weight>=600,path+" visible active nav");}
   if(width>=1024){assert.ok(await page.locator('nav[aria-label="Primary"]').isVisible(),path+" desktop nav");assert.ok(!(await page.locator("#mobile-menu-toggle").isVisible()),path+" desktop menu toggle");}
   else{assert.ok(await page.locator("#mobile-menu-toggle").isVisible(),path+" mobile menu toggle");assert.ok(!(await page.locator("#mobile-nav").isVisible()),path+" menu starts closed");}
   assert.ok(metrics.h1,path);assert.ok(metrics.scroll<=metrics.client+1,JSON.stringify({width,path,...metrics}));assert.deepEqual(metrics.broken,[],path);assert.deepEqual(errs,[],path);console.log(width,path,metrics.load+"ms local","LCP",metrics.lcp,"CLS",metrics.cls);

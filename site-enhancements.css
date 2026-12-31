@@ -76,3 +76,14 @@ main section a[class*="rounded-xs"]:hover { border-color: #b38a45; }
   header .luxe-brand-name { font-size:clamp(17px,4.7vw,24px); line-height:1.05; }
   header .luxe-service-line { grid-column:1/-1; }
 }
+
+/* Explicit current-page/section indicators preserve location and accessibility. */
+header nav[aria-label="Primary"] > a[aria-current],
+header #mobile-nav > a[aria-current] {
+  color: #21211d !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: #a47c35;
+}
