@@ -1,10 +1,10 @@
-# robots.txt for Chicago Luxe Kitchens and Baths
+# Public search crawlers, including search-answer crawlers, may access public pages.
+# Authentication/HTTP access controls, not robots.txt, protect private content.
 User-agent: *
 Allow: /
-
-# Exclude raw source archive folder from indexing
+Disallow: /admin/
+Disallow: /api/
+Disallow: /hostinger-setup/
 Disallow: /ZIP%20WEBSITE/
-Disallow: /ZIP WEBSITE/
 
-# XML Sitemap
 Sitemap: https://chicagoluxekitchensandbaths.com/sitemap.xml
