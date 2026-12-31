@@ -15,7 +15,7 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   # Never expose source, backup or include-only PHP helpers directly.
-  RewriteRule ^admin/(?:page-text-lib|metadata-lib|file-editor-lib)\.php$ - [F,L,NC]
+  RewriteRule ^admin/(?:page-text-lib|metadata-lib|file-editor-lib|guide-lib|recovery-lib)\.php$ - [F,L,NC]
   RewriteRule (^|/)(?:private|ZIP(?:%20|[[:space:]])WEBSITE)(/|$) - [F,L,NC]
 
   # Public canonical URLs. THE_REQUEST prevents redirects on internal filename rewrites.
@@ -57,6 +57,15 @@
   RewriteCond %{HTTP_HOST} ^www\.chicagoluxekitchensandbaths\.com$ [NC]
   RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
   RewriteRule ^ https://chicagoluxekitchensandbaths.com%{REQUEST_URI} [R=301,L,NE]
+
+  RewriteCond %{THE_REQUEST} "\s/+guides\.php(?:[?\s])" [NC]
+  RewriteRule ^guides\.php$ https://chicagoluxekitchensandbaths.com/guides [R=301,L,NE,NC]
+  RewriteRule ^(guides(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?)/$ https://chicagoluxekitchensandbaths.com/$1 [R=301,L,NE]
+  RewriteRule ^guides(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?$ guides.php [L]
+
+  RewriteCond %{THE_REQUEST} "\s/+sitemap\.php(?:[?\s])" [NC]
+  RewriteRule ^sitemap\.php$ https://chicagoluxekitchensandbaths.com/sitemap.xml [R=301,L,NE,NC]
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
   # Internally serve the physical filenames used by the dashboard editor.
   RewriteRule ^$ chicago_cabinet_co._homepage.html [L]

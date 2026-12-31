@@ -35,11 +35,17 @@ jobs:
           sudo apache2ctl configtest
           sudo systemctl restart apache2
       - name: Lint PHP files
-        run: find admin api -type f -name '*.php' -print0 | xargs -0 -n 1 php -l && php -l gallery.php
+        run: find admin api -type f -name '*.php' -print0 | xargs -0 -n 1 php -l && php -l gallery.php && php -l guides.php && php -l sitemap.php
       - name: Test isolated dashboard page editing and rollback
-        run: php tests/editor-qa.php
+        run: php tests/editor-qa.php && php tests/cms-qa.php
       - name: Test canonical routes and protection
         run: node tests/http-qa.cjs
+      - name: Exercise authenticated CMS against synthetic isolated fixtures
+        run: |
+          sudo install -d -m 0700 -o www-data -g www-data /var/www/private
+          sudo chown www-data /var/www/chicago-qa
+          sudo -u www-data env CMS_QA_FIXTURE=1 php /var/www/chicago-qa/tests/cms-fixture.php
+          node tests/cms-http-qa.cjs
       - name: Install browser test tools
         run: npm install --no-save --no-audit --no-fund playwright axe-core && npx playwright install --with-deps chromium
       - name: Test mobile and desktop pages and estimate selection

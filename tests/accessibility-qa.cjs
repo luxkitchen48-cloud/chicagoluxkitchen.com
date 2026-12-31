@@ -7,7 +7,7 @@ try{
 for(const width of [390,1280]){
  const ctx=await browser.newContext({viewport:{width,height:900},isMobile:width<768,hasTouch:width<768,reducedMotion:"reduce"});
  const page=await ctx.newPage();
- for(const path of [...paths,"/privacy"]){
+ for(const path of [...paths,"/privacy","/guides"]){
   await page.goto(base+path,{waitUntil:"load"});await page.addScriptTag({path:require.resolve("axe-core")});
   const result=await page.evaluate(async()=>window.axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","best-practice"]}}));
   const violations=result.violations.map(x=>({id:x.id,impact:x.impact,help:x.help,nodes:x.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}));

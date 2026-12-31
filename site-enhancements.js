@@ -16,6 +16,15 @@
     if (!queued) { queued = true; window.requestAnimationFrame(updateScroll); }
   }, { passive: true });
   updateScroll();
+  const screenMode=window.matchMedia('(min-width: 1024px)');
+  const closeMenuOnDesktop = () => {
+    if(!screenMode.matches)return;
+    const toggle=document.getElementById('mobile-menu-toggle');
+    const drawer=document.getElementById('mobile-nav');
+    if(toggle&&drawer){toggle.setAttribute('aria-expanded','false');drawer.hidden=true;}
+  };
+  if(screenMode.addEventListener)screenMode.addEventListener('change',closeMenuOnDesktop);
+
   if (reduceMotion || !('IntersectionObserver' in window)) return;
   const sections = document.querySelectorAll('main section');
   if (!sections.length) return;

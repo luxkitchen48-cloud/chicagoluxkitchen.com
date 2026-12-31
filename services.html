@@ -274,11 +274,7 @@
     summary::-webkit-details-marker { display: none; }
   </style>
 <style>
-@media (min-width:1024px) and (max-width:1399px) {
-  nav[aria-label="Primary"] { display:none !important; }
-  #mobile-menu-toggle { display:inline-flex !important; min-width:44px; min-height:44px; }
-  #mobile-nav:not([hidden]) { display:flex !important; max-height:70vh; overflow:auto; }
-}
+
 @media (max-width:767px) {
   body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   .luxe-mobile-actions { display:flex !important; position:fixed; z-index:45; left:0; right:0; bottom:0; padding:8px 12px calc(8px + env(safe-area-inset-bottom)); gap:8px; background:#fff; box-shadow:0 -2px 12px rgba(0,0,0,.12); }
@@ -310,27 +306,28 @@
 
     <!-- Main Navigation Header -->
     <header class="bg-surface-card border-b border-outline-subtle sticky top-0 z-30">
-      <div class="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md luxe-header-row">
         <!-- Brand Wordmark -->
-        <a href="/" class="flex flex-col min-w-0">
+        <a href="/" class="flex flex-col min-w-0 luxe-brand">
           <span class="font-headline text-headline-sm text-on-surface leading-tight" data-design-text-token="headline-sm">Chicago Luxe Kitchens and Baths</span>
-          <span class="font-label text-label-sm uppercase tracking-normal sm:tracking-wider text-on-surface-muted" data-design-text-token="label-sm">KITCHEN CABINETS | COUNTERTOPS | KITCHEN & BATH REDESIGN</span>
+          <span class="font-label text-label-sm uppercase tracking-normal sm:tracking-wider text-on-surface-muted luxe-service-line" data-design-text-token="label-sm">KITCHEN CABINETS | COUNTERTOPS | KITCHEN REMODELING | BATHROOM REMODELING</span>
         </a>
 
         <!-- Desktop Navigation Links -->
         <nav aria-label="Primary" class="hidden lg:flex items-center gap-3 xl:gap-5 shrink-0">
-          <a href="/" class="font-body text-body-sm xl:text-body-md text-on-surface border-b border-on-surface pb-gutter-xs whitespace-nowrap" data-design-text-token="body-md">Home</a>
-          <a href="/services" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Services</a>
-          <a href="/projects" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Design Inspiration</a>
-          <a href="/our-process" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Our Process</a>
-          <a href="/about" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">About Us</a>
-          <a href="/service-areas" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Service Areas</a>
-          <a href="/faq" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">FAQs</a>
-          <a href="/contact" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Contact</a>
-        <a href="/blog" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Blog</a></nav>
+        <a href="/" class="font-body text-body-sm xl:text-body-md text-on-surface border-b border-on-surface pb-gutter-xs whitespace-nowrap" data-design-text-token="body-md">Home</a>
+        <a href="/services" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Our Services</a>
+        <a href="/projects" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Design Inspiration</a>
+        <a href="/our-process" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Our Process</a>
+        <a href="/about" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">About Us</a>
+        <a href="/service-areas" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Service Areas</a>
+        <a href="/faq" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">FAQs</a>
+        <a href="/blog" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap">Blog</a>
+        <a href="/contact" class="font-body text-body-sm xl:text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="body-md">Contact</a>
+      </nav>
 
         <!-- Header CTA & Mobile Menu Toggle -->
-        <div class="flex items-center gap-gutter-sm shrink-0">
+        <div class="flex items-center gap-gutter-sm shrink-0 luxe-header-actions">
           <!-- COMPONENT: button-primary -->
           <a href="/contact#project-enquiry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-xs font-label text-label-lg uppercase tracking-wider hover:bg-primary-dark transition-colors duration-state-change whitespace-nowrap">
             <span data-design-text-token="label-lg">REQUEST A QUOTE</span>
@@ -345,16 +342,17 @@
 
       <!-- Mobile Navigation Drawer -->
       <nav id="mobile-nav" aria-label="Mobile" hidden class="lg:hidden border-t border-outline-subtle bg-surface-card px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
-        <a href="/services" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Our Services</a>
         <a href="/" class="font-body text-body-md font-medium text-on-surface py-gutter-xs">Home</a>
+        <a href="/services" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Our Services</a>
         <a href="/projects" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Design Inspiration</a>
         <a href="/our-process" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Our Process</a>
         <a href="/about" class="font-body text-body-md text-on-surface-muted py-gutter-xs">About Us</a>
         <a href="/service-areas" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Service Areas</a>
         <a href="/faq" class="font-body text-body-md text-on-surface-muted py-gutter-xs">FAQs</a>
+        <a href="/blog" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Blog</a>
         <a href="/contact" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Contact</a>
         <a href="/contact#project-enquiry" class="mt-gutter-sm inline-flex items-center justify-center bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-xs font-label text-label-lg uppercase tracking-wider">REQUEST A QUOTE</a>
-      <a href="/blog" class="font-body text-body-md text-on-surface-muted py-gutter-xs">Blog</a></nav>
+      </nav>
     </header>
 
     <main id="top" class="flex-1"><section class="bg-surface py-section-md"><div class="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-lg"><div class="max-w-prose"><p class="font-label text-label-sm uppercase text-on-surface-muted">Chicago and surrounding suburbs within one hour drive</p><h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface">Kitchen and Bathroom Remodeling Services in Chicago</h1><p class="font-body text-body-lg text-on-surface-muted">From cabinets and countertops to complete kitchen redesign and bathroom remodeling, tell us what you have in mind. Free estimates are available.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"><section id="cabinets" class="bg-surface-card border border-outline-subtle rounded-xs p-gutter-lg flex flex-col gap-gutter-sm"><h2 class="font-headline text-headline-md text-on-surface">Kitchen Cabinets</h2><p class="font-body text-body-md text-on-surface-muted text-pretty">Explore cabinet styles and storage options for your kitchen. Share your layout, measurements, and preferences to start your free estimate.</p><p class="font-body text-body-md text-on-surface-muted text-pretty"><a href="/kitchen-cabinets" class="font-body text-primary underline">Explore kitchen cabinets</a></p><a href="/contact?service=Kitchen%20Cabinets#project-enquiry" class="inline-flex items-center self-start bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-xs font-label text-label-lg uppercase">Request a Free Estimate</a></section>
@@ -368,7 +366,7 @@
         <!-- Column 1: Brand -->
         <div class="lg:col-span-4 flex flex-col gap-gutter-xs">
           <span class="font-headline text-headline-sm text-on-footer" data-design-text-token="headline-sm">Chicago Luxe Kitchens and Baths</span>
-          <span class="font-label text-label-sm uppercase text-on-footer-muted" data-design-text-token="label-sm">KITCHEN CABINETS | COUNTERTOPS | KITCHEN & BATH REDESIGN</span>
+          <span class="font-label text-label-sm uppercase text-on-footer-muted" data-design-text-token="label-sm">KITCHEN CABINETS | COUNTERTOPS | KITCHEN REMODELING | BATHROOM REMODELING</span>
         </div>
 
         <!-- Column 2: Quick Links -->
