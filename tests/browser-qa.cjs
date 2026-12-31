@@ -20,6 +20,10 @@ for(const width of [360,390,768,1024,1280,1440,1920]){
   const logo=page.locator(width>=1024?".luxe-logo-horizontal":".luxe-logo-badge");
   assert.ok(await logo.isVisible(),width+" "+path+" logo");
   assert.ok(await logo.evaluate(i=>i.complete&&i.naturalWidth>0),path+" brand loaded");
+  const logoSize=await logo.boundingBox();
+  assert.ok(logoSize&&Math.abs(logoSize.width-(width>=1024?180:48))<1,path+" compact logo dimensions");
+  if(width>=1280)assert.ok(await page.locator("header .luxe-header-row").evaluate(h=>h.getBoundingClientRect().height<=116),width+" "+path+" compact desktop header");
+
   if(width>=1024)assert.ok(await page.evaluate(()=>{const brand=document.querySelector(".luxe-brand").getBoundingClientRect(),nav=document.querySelector('nav[aria-label="Primary"]').getBoundingClientRect();return nav.left>=brand.right-1&&Math.abs((nav.top+nav.bottom)/2-(brand.top+brand.bottom)/2)<brand.height}),width+" "+path+" links sit right of brand");
   assert.equal(await page.locator(".luxe-footer-logo").getAttribute("src"),"/images/brand/chicago-luxe-badge.webp",path+" footer badge unchanged");
 

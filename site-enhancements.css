@@ -28,7 +28,7 @@ main section a[class*="rounded-xs"]:hover { border-color: #b38a45; }
     display:grid; grid-template-columns:minmax(0,1fr) auto;
     grid-template-areas:"brand actions" "navigation navigation";
     column-gap:24px; row-gap:10px; align-items:center;
-    padding-block:12px;
+    padding-block:8px;
   }
   header .luxe-brand { grid-area:brand; max-width:none; }
   header .luxe-header-actions { grid-area:actions; justify-self:end; }
@@ -63,8 +63,8 @@ main section a[class*="rounded-xs"]:hover { border-color: #b38a45; }
 }
 
 /* Approved horizontal lockup on large screens; compact badge + live brand name on small screens. */
-.luxe-logo-horizontal { display:none; width:224px; height:112px; object-fit:cover; object-position:center; border-radius:2px; }
-.luxe-logo-badge { display:block; width:52px; height:52px; object-fit:contain; border-radius:50%; }
+.luxe-logo-horizontal { display:none; width:180px; height:90px; object-fit:cover; object-position:center; border-radius:2px; }
+.luxe-logo-badge { display:block; width:48px; height:48px; object-fit:contain; border-radius:50%; }
 .luxe-footer-logo { width:94px; height:94px; object-fit:contain; border-radius:50%; margin-bottom:6px; }
 @media (min-width:1024px) {
   header .luxe-brand { align-items:flex-start; gap:5px; }
@@ -72,7 +72,8 @@ main section a[class*="rounded-xs"]:hover { border-color: #b38a45; }
   header .luxe-logo-badge, header .luxe-brand-name { display:none; }
 }
 @media (max-width:1023px) {
-  header .luxe-brand { display:grid; grid-template-columns:52px minmax(0,1fr); column-gap:8px; row-gap:6px; align-items:center; }
+  header .luxe-header-row { padding-block:10px; }
+  header .luxe-brand { display:grid; grid-template-columns:48px minmax(0,1fr); column-gap:8px; row-gap:6px; align-items:center; }
   header .luxe-brand-name { font-size:clamp(17px,4.7vw,24px); line-height:1.05; }
   header .luxe-service-line { grid-column:1/-1; }
 }
@@ -100,7 +101,7 @@ header #mobile-nav > a[aria-current] {
 @media (min-width:1024px) {
   header .luxe-header-row {
     max-width:1680px;
-    grid-template-columns:minmax(224px,max-content) minmax(0,1fr);
+    grid-template-columns:minmax(180px,max-content) minmax(0,1fr);
     grid-template-areas:"brand navigation" "brand actions";
     column-gap:clamp(20px,2vw,36px); row-gap:8px;
   }
@@ -111,7 +112,7 @@ header #mobile-nav > a[aria-current] {
 }
 @media (min-width:1280px) {
   header .luxe-header-row {
-    grid-template-columns:minmax(224px,max-content) minmax(0,1fr) auto;
+    grid-template-columns:minmax(180px,max-content) minmax(0,1fr) auto;
     grid-template-areas:"brand navigation actions";
     column-gap:clamp(18px,1.6vw,30px);
   }
