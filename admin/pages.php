@@ -23,7 +23,7 @@ $pages=[
  'chicago_cabinet_co._frequently_asked_questions.html'=>'FAQs',
  'chicago_cabinet_co._cabinet_solutions.html'=>'Cabinet Solutions',
  'chicago_cabinet_co._custom_kitchen_cabinets.html'=>'Custom Kitchen Cabinets',
- 'chicago_cabinet_co._styles_finishes.html'=>'Styles and Finishes'
+ 'chicago_cabinet_co._styles_finishes.html'=>'Styles and Finishes', 'kitchen-countertops.html'=>'Kitchen Countertops','kitchen-remodeling.html'=>'Complete Kitchen Redesign','bathroom-remodeling.html'=>'Complete Bathroom Redesign', 'privacy.html'=>'Privacy Notice'
 ];
 function esc(string $s): string { return htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8'); }
 $selected=$_SERVER['REQUEST_METHOD']==='POST'?($_POST['page']??''):($_GET['page']??'');
@@ -62,7 +62,7 @@ $csrf=esc((string)($_SESSION['csrf']??''));
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edit page text | Chicago Luxe Kitchens and Baths</title><style>
 body{font:16px system-ui,sans-serif;color:#232820;background:#f5f3ee;margin:0}main{max-width:900px;margin:auto;padding:24px}h1{font-family:Georgia,serif}form{background:white;padding:20px;border:1px solid #dedbd3;border-radius:8px;margin:16px 0}label{display:block;margin:16px 0}textarea,select{box-sizing:border-box;width:100%;padding:10px;border:1px solid #777;border-radius:4px;font:inherit}textarea{min-height:90px}button{padding:11px 17px;background:#394632;color:white;border:0;border-radius:4px;font:inherit;cursor:pointer}.error{color:#8b302b}
-</style></head><body><main><p><a href="/admin/">Back to dashboard</a></p><h1>Edit page text</h1><p>Edit text in headings, paragraphs, links, buttons and simple styled spans. Links, images and page layout require separate changes. Saving updates the website page and creates a private backup.</p>
+</style></head><body><main><p><a href="/admin/">Back to dashboard</a></p><h1>Edit page text</h1><p>Edit text in headings, paragraphs, links, buttons and simple styled spans. Links, images and page layout require separate changes. Saving updates the website page and creates a private backup. If you change business facts, service descriptions or FAQ answers, review corresponding search metadata and structured data as well.</p>
 <form method="get"><label>Page<select name="page" required><option value="">Choose a page</option><?php foreach($pages as $key=>$label):?><option value="<?=esc($key)?>" <?=$selected===$key?'selected':''?>><?=esc($label)?></option><?php endforeach;?></select></label><button>Open page</button></form>
 <?php if($error!==''):?><p class="error" role="alert"><?=esc($error)?></p><?php endif;if($notice!==''):?><p role="status"><?=esc($notice)?></p><?php endif;?>
 <?php if($selected!=='' && $version!==''):?><form method="post"><input type="hidden" name="csrf" value="<?=$csrf?>"><input type="hidden" name="page" value="<?=esc($selected)?>"><input type="hidden" name="version" value="<?=esc($version)?>"><h2><?=esc($pages[$selected])?></h2><?php foreach($blocks as $i=>$value):?><label>Text <?=((int)$i)+1?><textarea name="text[]" maxlength="3000" required><?=esc($value)?></textarea></label><?php endforeach;?><button>Save page text</button></form><?php endif;?></main></body></html>
