@@ -25,7 +25,7 @@ function get(path,options={}) {
  for(const path of ["/admin/page-text-lib.php","/admin/metadata-lib.php","/admin/file-editor-lib.php","/hostinger-setup/schema.sql","/.git/HEAD","/.github/workflows/website-qa.yml","/tests/http-qa.cjs"]){const r=await get(path);assert.equal(r.status,403,path);}
  const sitemap=await get("/sitemap.xml");assert.equal(sitemap.status,200);assert.equal((await sitemap.text()).match(/<loc>/g).length,15);
  const robots=await get("/robots.txt");assert.equal(robots.status,200);assert.match(await robots.text(),/Sitemap: https:\/\/chicagoluxekitchensandbaths\.com\/sitemap.xml/);
- assert.equal((await get("/api/submit.php")).status,405);assert.equal((await get("/this-page-does-not-exist-qa")).status,404);
+ assert.equal((await get("/api/submit.php")).status,405);const missing=await get("/this-page-does-not-exist-qa");assert.equal(missing.status,404);assert.match(await missing.text(),/Chicago Luxe Kitchens and Baths/);const ai=await get("/llms.txt");assert.equal(ai.status,200);assert.match(await ai.text(),/Kitchen cabinets/);
  const bad=await get("/api/submit.php",{method:"POST",headers:{Host:host,Origin:"http://"+host,"Content-Type":"application/x-www-form-urlencoded"},body:"consent=no"});
  assert.equal(bad.status,422);console.log("HTTP route, protection and form validation tests passed.");
 })().catch(e=>{console.error(e);process.exit(1)});
