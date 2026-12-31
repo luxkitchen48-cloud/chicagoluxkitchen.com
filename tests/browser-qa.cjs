@@ -17,22 +17,20 @@ for(const width of [360,390,768,1024,1280,1440,1920]){
   await page.waitForTimeout(120);
   const metrics=await page.evaluate(()=>({lcp:Math.round(window.__qa.lcp),cls:Math.round(window.__qa.cls*1000)/1000,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,h1:document.querySelector("h1")?.textContent?.trim(),broken:[...document.images].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.src),load:Math.round(performance.getEntriesByType("navigation")[0].loadEventEnd)}));
   assert.equal(await page.locator('link[rel="icon"][sizes="48x48"]').getAttribute("href"),"/images/brand/favicon-48.png",path+" favicon");
-  const logo=page.locator(".luxe-logo-badge");
+  const logo=page.locator(width>=1024?".luxe-logo-horizontal":".luxe-logo-badge");
   assert.ok(await logo.isVisible(),width+" "+path+" logo");
   assert.ok(await logo.evaluate(i=>i.complete&&i.naturalWidth>0),path+" brand loaded");
-  assert.ok(await page.evaluate(()=>{const badge=document.querySelector(".luxe-logo-badge").getBoundingClientRect(),name=document.querySelector(".luxe-brand-name").getBoundingClientRect();return name.left>=badge.right&&name.height>0}),width+" "+path+" name beside logo");
-  assert.equal(await page.locator(".luxe-brand img").count(),1,path+" only one header logo");
-  assert.equal(await page.locator(".luxe-footer-logo").getAttribute("src"),"/images/brand/chicago-luxe-horizontal.webp",path+" horizontal footer logo");
+  if(width>=1024)assert.ok(await page.evaluate(()=>{const brand=document.querySelector(".luxe-brand").getBoundingClientRect(),nav=document.querySelector('nav[aria-label="Primary"]').getBoundingClientRect();return nav.left>=brand.right-1&&Math.abs((nav.top+nav.bottom)/2-(brand.top+brand.bottom)/2)<brand.height}),width+" "+path+" links sit right of brand");
+  assert.equal(await page.locator(".luxe-footer-logo").getAttribute("src"),"/images/brand/chicago-luxe-badge.webp",path+" footer badge unchanged");
+
 
   assert.ok(await page.locator(".luxe-footer-logo").count(),path+" footer brand");
-  const tagline=page.locator(".luxe-service-line");assert.ok(await tagline.isVisible(),width+" "+path+" service tagline");
-  const serviceRows=tagline.locator(".luxe-service-row");
-  assert.deepEqual(await serviceRows.allTextContents(),["KITCHEN CABINETS | COUNTERTOPS","KITCHEN REMODELING | BATHROOM REMODELING"],path+" exact service groups");
-  assert.ok(await serviceRows.evaluateAll(rows=>rows.every(row=>row.scrollWidth<=row.clientWidth+1)&&rows[1].getBoundingClientRect().top>rows[0].getBoundingClientRect().top),width+" "+path+" service lines fit");
+  assert.equal(await page.locator("header .luxe-service-line").count(),0,path+" header service tagline removed");
+  const footer=await page.locator("footer").innerText();
+  for(const label of ["KITCHEN CABINETS","COUNTERTOPS","KITCHEN REMODELING","BATHROOM REMODELING"])assert.ok(footer.includes(label),path+" footer retains "+label);
   const brandRows=page.locator(".luxe-brand-name-row");
   assert.deepEqual(await brandRows.allTextContents(),["Chicago Luxe","Kitchens and Baths"],path+" two-line brand");
-  assert.ok(await brandRows.evaluateAll(rows=>rows.every(row=>row.scrollWidth<=row.clientWidth+1)&&rows[1].getBoundingClientRect().top>rows[0].getBoundingClientRect().top),width+" "+path+" name rows fit");
-  const tagText=await tagline.innerText();for(const label of ["KITCHEN CABINETS","COUNTERTOPS","KITCHEN REMODELING","BATHROOM REMODELING"])assert.ok(tagText.includes(label),path+" missing "+label);
+  if(width<1024)assert.ok(await brandRows.evaluateAll(rows=>rows.every(row=>row.scrollWidth<=row.clientWidth+1)&&rows[1].getBoundingClientRect().top>rows[0].getBoundingClientRect().top),width+" "+path+" name rows fit");
   const desired=["/","/services","/projects","/our-process","/about","/service-areas","/faq","/blog","/contact"];
   assert.deepEqual(await page.locator('nav[aria-label="Primary"] > a').evaluateAll(x=>x.map(a=>a.getAttribute("href"))),desired,path+" desktop nav order");
   assert.deepEqual(await page.locator("#mobile-nav > a").evaluateAll(x=>x.map(a=>a.getAttribute("href"))),[...desired,"/contact#project-enquiry"],path+" mobile nav order");

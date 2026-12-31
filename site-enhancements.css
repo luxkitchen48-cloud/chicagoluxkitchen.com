@@ -96,16 +96,24 @@ header #mobile-nav > a[aria-current] {
   header .luxe-brand-name { font-size:clamp(17px,4.5vw,24px); }
 }
 
-/* Compact brand lockup: circular badge on the left, live name and service lines to its right. */
-.luxe-footer-logo { width:180px; height:90px; object-fit:cover; object-position:center; border-radius:2px; }
+/* Desktop page links sit on the right, beside the original brand lockup. */
 @media (min-width:1024px) {
-  header .luxe-brand {
-    display:grid; grid-template-columns:84px minmax(0,1fr);
-    grid-template-areas:"badge name" "badge services";
-    column-gap:14px; row-gap:5px; align-items:center;
+  header .luxe-header-row {
+    max-width:1680px;
+    grid-template-columns:minmax(224px,max-content) minmax(0,1fr);
+    grid-template-areas:"brand navigation" "brand actions";
+    column-gap:clamp(20px,2vw,36px); row-gap:8px;
   }
-  header .luxe-logo-horizontal { display:none; }
-  header .luxe-logo-badge { display:block; grid-area:badge; width:84px; height:84px; }
-  header .luxe-brand-name { display:block; grid-area:name; font-size:clamp(22px,2vw,28px); line-height:1.05; }
-  header .luxe-service-line { grid-area:services; margin-top:0; }
+  header nav[aria-label="Primary"] {
+    border-top:0; padding-top:0; justify-content:flex-end; align-self:end;
+  }
+  header .luxe-header-actions { align-self:start; justify-self:end; }
+}
+@media (min-width:1280px) {
+  header .luxe-header-row {
+    grid-template-columns:minmax(224px,max-content) minmax(0,1fr) auto;
+    grid-template-areas:"brand navigation actions";
+    column-gap:clamp(18px,1.6vw,30px);
+  }
+  header nav[aria-label="Primary"],header .luxe-header-actions { align-self:center; }
 }
