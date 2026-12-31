@@ -22,6 +22,12 @@ for(const width of [360,390,768,1024,1280,1440,1920]){
   assert.ok(await logo.evaluate(i=>i.complete&&i.naturalWidth>0),path+" brand loaded");
   assert.ok(await page.locator(".luxe-footer-logo").count(),path+" footer brand");
   const tagline=page.locator(".luxe-service-line");assert.ok(await tagline.isVisible(),width+" "+path+" service tagline");
+  const serviceRows=tagline.locator(".luxe-service-row");
+  assert.deepEqual(await serviceRows.allTextContents(),["KITCHEN CABINETS | COUNTERTOPS","KITCHEN REMODELING | BATHROOM REMODELING"],path+" exact service groups");
+  assert.ok(await serviceRows.evaluateAll(rows=>rows.every(row=>row.scrollWidth<=row.clientWidth+1)&&rows[1].getBoundingClientRect().top>rows[0].getBoundingClientRect().top),width+" "+path+" service lines fit");
+  const brandRows=page.locator(".luxe-brand-name-row");
+  assert.deepEqual(await brandRows.allTextContents(),["Chicago Luxe","Kitchens and Baths"],path+" two-line brand");
+  if(width<1024)assert.ok(await brandRows.evaluateAll(rows=>rows.every(row=>row.scrollWidth<=row.clientWidth+1)&&rows[1].getBoundingClientRect().top>rows[0].getBoundingClientRect().top),width+" "+path+" name rows fit");
   const tagText=await tagline.innerText();for(const label of ["KITCHEN CABINETS","COUNTERTOPS","KITCHEN REMODELING","BATHROOM REMODELING"])assert.ok(tagText.includes(label),path+" missing "+label);
   const desired=["/","/services","/projects","/our-process","/about","/service-areas","/faq","/blog","/contact"];
   assert.deepEqual(await page.locator('nav[aria-label="Primary"] > a').evaluateAll(x=>x.map(a=>a.getAttribute("href"))),desired,path+" desktop nav order");

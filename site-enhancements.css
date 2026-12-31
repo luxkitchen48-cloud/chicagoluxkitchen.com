@@ -87,3 +87,11 @@ header #mobile-nav > a[aria-current] {
   text-underline-offset: 6px;
   text-decoration-color: #a47c35;
 }
+
+/* Keep the approved business name and the four services in intentional two-line groups. */
+.luxe-brand-name-row, .luxe-service-row { display:block; }
+.luxe-brand-name-row, .luxe-service-line .luxe-service-row { white-space:nowrap; }
+@media (max-width:1023px) {
+  header .luxe-service-line { font-size:clamp(9px,2.75vw,11px); letter-spacing:0; line-height:1.35; }
+  header .luxe-brand-name { font-size:clamp(17px,4.5vw,24px); }
+}
