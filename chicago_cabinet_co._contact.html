@@ -703,6 +703,14 @@
       var submit = form && form.querySelector('button[type="submit"]');
       var reset = document.getElementById('reset-form-btn');
       if (!form) return;
+      // A service-specific estimate link carries the visitor's initial selection.
+      // Match an existing checkbox exactly; visitors can still change any choice.
+      var initialService = new URLSearchParams(window.location.search).get('service');
+      if (initialService) {
+        form.querySelectorAll('input[name="needs[]"]').forEach(function (checkbox) {
+          if (checkbox.value === initialService) checkbox.checked = true;
+        });
+      }
       form.addEventListener('submit', async function (event) {
         event.preventDefault();
         if (!form.reportValidity()) return;
