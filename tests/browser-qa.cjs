@@ -304,6 +304,7 @@ async function qaApprovedCountertops(page,width){
  }
  assert.equal(await main.locator(".hero-grid .btn-primary").getAttribute("href"),countertopEstimate);
  assert.equal(await main.locator(".hero-grid .btn-outline").getAttribute("href"),"#surface-options");
+ if(width>=1280){const ctas=await main.locator(".hero-grid .actions .btn").evaluateAll(xs=>xs.map(x=>({top:x.getBoundingClientRect().top,right:x.getBoundingClientRect().right})));assert.ok(Math.abs(ctas[0].top-ctas[1].top)<1,"approved wide desktop CTA row");assert.ok(await main.locator(".hero-grid .actions").evaluate(x=>x.scrollWidth<=x.clientWidth+1),"desktop CTA row fits");}
  assert.equal(await main.locator(".final .btn-primary").getAttribute("href"),countertopEstimate);
  assert.equal(await main.locator(".final .btn-outline").getAttribute("href"),"tel:+13316002536");
  assert.equal(await page.locator(".luxe-mobile-actions").isVisible(),width<768,"mobile quick contact visibility");
