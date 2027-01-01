@@ -248,6 +248,125 @@ async function qaApprovedCabinets(page,width){
  console.log("APPROVED CABINETS",width,"option cards:",boxes,"content image bytes:",imageBytes,"three estimate link clicks passed");
 }
 
+
+// Check the actual page content (not only filenames in sitemap) for cross-service photo duplication.
+// Branding lives outside <main> and is intentionally excluded. Re-evaluated whenever another service page changes.
+async function qaServicePhotoUniqueness(page){
+ const seenPath=new Map(),seenHash=new Map(),crypto=require("node:crypto");
+ for(const path of ["/kitchen-cabinets","/kitchen-countertops","/kitchen-remodeling","/bathroom-remodeling"]){
+  const response=await page.request.get(base+path,{maxRedirects:0});assert.equal(response.status(),200);
+  const photos=await page.evaluate(html=>{const doc=new DOMParser().parseFromString(html,"text/html");return [...doc.querySelectorAll("main img")].map(x=>x.getAttribute("src"))},await response.text());
+  for(const src of photos){
+   const p=new URL(src,base+"/").pathname;
+   if(p.startsWith("/images/brand/"))continue;
+   const hash=crypto.createHash("sha256").update(fs.readFileSync("."+p)).digest("hex");
+   assert.ok(!seenPath.has(p),"duplicate service photo path "+p+" on "+path+" and "+seenPath.get(p));
+   assert.ok(!seenHash.has(hash),"duplicate service photo bytes "+p+" on "+path+" and "+seenHash.get(hash));
+   seenPath.set(p,path);seenHash.set(hash,path+" "+p);
+  }
+ }
+ console.log("FOUR-SERVICE UNIQUE PHOTO SHA-256",seenPath.size,"unique public content image paths and byte hashes");
+}
+const approvedCountertopImages=["/images/inspiration/light-quartz-kitchen-countertop.webp","/images/inspiration/maple-quartz-counter-detail.webp","/images/inspiration/maple-granite-counter-edge.webp","/images/inspiration/pale-marble-counter-window.webp","/images/inspiration/white-shaker-granite.webp","/images/inspiration/olive-white-quartz-island.webp","/images/inspiration/walnut-granite-island-detail.webp","/images/inspiration/maple-kitchen-sink-area.webp"];
+const approvedCountertopHashes=["1be2d498aca3a164a060f461a52a361798e04d3aad5030589a254ab54b609424","2ef4906e18c8ec50b12a3b890d6bc4583425dbc87af907efde520cf41bd19c35","f7573352f94ca79ba3623277fd9bf41ef0b2ae438298ce4d4036dc3bd6682f76","002324869409948edcdb42e49c753b73211258e59749635ce168b7c7a6877ead","281a05c3d38d0ae61930ad04d75acd237db3c388acb23a7b54d12d5db29a1c1f","506baaf46b06eadf3d77369cd10bb9de0da3c177ffc11729f2803311cbc611ff","96c06ea36640c32f99560bb79c90f21a7dcd5abbc979e481ae735130af082d8f","304e29827a0568bcc7adf5c2689bc4d60f48eb9bbe9979e653b41e2bf7ffda11"];
+const countertopEstimate="/contact?service=Kitchen%20Countertops#project-enquiry";
+async function qaApprovedCountertops(page,width){
+ const main=page.locator("main.countertop-main");
+ assert.equal(await main.count(),1);
+ assert.equal(await page.locator("h1").count(),1);
+ assert.equal(await main.locator("h1").innerText(),"Kitchen Countertops in Chicago and Nearby Suburbs");
+ assert.equal(await page.title(),"Kitchen Countertops in Chicago | Chicago Luxe Kitchens and Baths");
+ assert.equal(await page.locator('meta[name="description"]').getAttribute("content"),"Compare quartz, granite and marble countertop options, care, edges and project costs for Chicago-area kitchens. Request a free estimate.");
+ assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),"https://chicagoluxekitchensandbaths.com/kitchen-countertops");
+ assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"),"index, follow, max-image-preview:large");
+ assert.equal(await page.locator('meta[property="og:image"]').getAttribute("content"),"https://chicagoluxekitchensandbaths.com"+approvedCountertopImages[0]);
+ assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute("content"),"https://chicagoluxekitchensandbaths.com"+approvedCountertopImages[0]);
+ assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute("content"),"summary_large_image");
+ assert.ok((await main.locator(".intro-copy .sub").innerText()).includes("all of Chicago and surrounding suburbs within about a one-hour drive of Chicago"));
+ assert.equal(await main.locator(".hero-photo figcaption").innerText(),"Design inspiration • Illustrative concept, not a completed customer project.");
+ for(const id of ["top","surface-options","quartz","granite","marble","surface-comparison","countertops-faq"])assert.equal(await page.locator("#"+id).count(),1,"countertop anchor "+id);
+ const cards=main.locator(".options-grid .service-card");
+ assert.equal(await cards.count(),3);
+ assert.deepEqual(await cards.locator("h3").allTextContents(),["Quartz Countertops","Granite Countertops","Marble Countertops"]);
+ const boxes=await cards.evaluateAll(xs=>xs.map(x=>{const r=x.getBoundingClientRect();return {w:r.width,h:r.height}}));
+ assert.ok(boxes.every(x=>Math.abs(x.w-boxes[0].w)<2),width+" options equal widths");
+ if(width>=768)assert.ok(boxes.every(x=>Math.abs(x.h-boxes[0].h)<2),width+" options equal desktop row heights");
+ assert.deepEqual(await cards.locator("a").evaluateAll(xs=>xs.map(x=>x.getAttribute("href"))),["#surface-comparison","#surface-comparison","#surface-comparison"]);
+ const table=main.locator(".compare-scroll");
+ assert.equal(await table.locator("table tbody tr").count(),4);
+ await table.scrollIntoViewIfNeeded();await table.focus();
+ assert.ok(await table.evaluate(x=>document.activeElement===x),"comparison keyboard focus");
+ if(width<768){
+  assert.ok(await table.evaluate(x=>x.scrollWidth>x.clientWidth),"comparison scrolls locally on mobile");
+  await table.press("ArrowRight");await page.waitForTimeout(180);
+  assert.ok(await table.evaluate(x=>x.scrollLeft>0),"keyboard comparison scroll");
+  await table.evaluate(x=>{x.scrollLeft=0;x.blur()});
+ }
+ assert.equal(await main.locator(".hero-grid .btn-primary").getAttribute("href"),countertopEstimate);
+ assert.equal(await main.locator(".hero-grid .btn-outline").getAttribute("href"),"#surface-options");
+ if(width>=1280){const ctas=await main.locator(".hero-grid .actions .btn").evaluateAll(xs=>xs.map(x=>({top:x.getBoundingClientRect().top,right:x.getBoundingClientRect().right})));assert.ok(Math.abs(ctas[0].top-ctas[1].top)<1,"approved wide desktop CTA row");assert.ok(await main.locator(".hero-grid .actions").evaluate(x=>x.scrollWidth<=x.clientWidth+1),"desktop CTA row fits");}
+ assert.equal(await main.locator(".final .btn-primary").getAttribute("href"),countertopEstimate);
+ assert.equal(await main.locator(".final .btn-outline").getAttribute("href"),"tel:+13316002536");
+ assert.equal(await page.locator(".luxe-mobile-actions").isVisible(),width<768,"mobile quick contact visibility");
+ assert.equal(await page.locator(".luxe-mobile-actions a").last().getAttribute("href"),"/contact#project-enquiry");
+ const graph=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())["@graph"];
+ assert.ok(graph.some(x=>x["@id"]==="https://chicagoluxekitchensandbaths.com/#business"&&x.name==="Chicago Luxe Kitchens and Baths"&&x.telephone==="+1-331-600-2536"));
+ assert.ok(graph.some(x=>x["@type"]==="Service"&&x.name==="Kitchen Countertops"&&x.url==="https://chicagoluxekitchensandbaths.com/kitchen-countertops"));
+ const faqs=graph.find(x=>x["@type"]==="FAQPage").mainEntity.map(q=>({name:q.name,answer:q.acceptedAnswer.text}));
+ assert.deepEqual(faqs,await main.locator("details.question").evaluateAll(xs=>xs.map(d=>({name:d.querySelector("summary").textContent.trim(),answer:d.querySelector("p").textContent.trim()}))));
+ assert.equal(faqs.length,8);assert.ok(faqs[7].answer.includes("all of Chicago and surrounding suburbs within about a one-hour drive of Chicago"));
+ const images=main.locator("img");
+ assert.deepEqual(await images.evaluateAll(xs=>xs.map(x=>x.getAttribute("src"))),approvedCountertopImages);
+ assert.equal(await images.first().getAttribute("fetchpriority"),"high");
+ assert.notEqual(await images.first().getAttribute("loading"),"lazy");
+ let imageBytes=0;const crypto=require("node:crypto");
+ for(let i=0;i<approvedCountertopImages.length;i++){
+  const item=images.nth(i);const bytes=fs.readFileSync("."+approvedCountertopImages[i]);imageBytes+=bytes.length;
+  assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"),approvedCountertopHashes[i],"approved countertop image bytes");
+  if(i>0)assert.equal(await item.getAttribute("loading"),"lazy");
+  await item.scrollIntoViewIfNeeded();await item.evaluate(x=>x.decode());
+  assert.ok(await item.evaluate(x=>x.complete&&x.naturalWidth===Number(x.getAttribute("width"))&&x.naturalHeight===Number(x.getAttribute("height"))&&x.alt.trim().length>0),"loaded image dimensions alt "+approvedCountertopImages[i]);
+ }
+ assert.ok(imageBytes<950*1024,"optimized countertop content photos under 950 KiB");
+ if(width===360){
+  await qaServicePhotoUniqueness(page);
+  const links=await page.locator('a[href^="/"],a[href^="#"]').evaluateAll(xs=>[...new Set(xs.map(x=>x.getAttribute("href")))]);
+  for(const destination of links){
+   const [path,fragment]=destination.split("#");
+   if(!path){assert.equal(await page.locator('[id="'+fragment+'"]').count(),1,"local anchor "+fragment);continue}
+   const res=await page.request.get(base+path,{maxRedirects:0});assert.equal(res.status(),200,"countertop destination "+destination);
+   if(fragment)assert.ok((await res.text()).includes('id="'+fragment+'"'),"destination anchor "+destination);
+  }
+  const xml=await (await page.request.get(base+"/sitemap.xml")).text();
+  const entry=[...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map(x=>x[0]).find(x=>x.includes("<loc>https://chicagoluxekitchensandbaths.com/kitchen-countertops</loc>"));
+  assert.deepEqual([...entry.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(x=>new URL(x[1]).pathname),approvedCountertopImages,"countertop sitemap images");
+ }
+ const question=main.locator("details.question").nth(1),summary=question.locator("summary");
+ assert.equal(await question.evaluate(x=>x.open),false);
+ await summary.focus();await summary.press("Enter");
+ assert.equal(await question.evaluate(x=>x.open),true,"FAQ keyboard expands");
+ await summary.press("Enter");assert.equal(await question.evaluate(x=>x.open),false,"FAQ keyboard collapses");await summary.evaluate(x=>x.blur());
+ await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(120);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"countertop width after lazy assets");
+ if([390,1440].includes(width))await page.screenshot({path:"tests/screenshots/countertops-full-"+width+".png",fullPage:true});
+ await page.screenshot({path:"tests/screenshots/"+width+"-countertops.png"});
+ const estimates=main.locator('a[href="'+countertopEstimate+'"]');
+ assert.equal(await estimates.count(),3);
+ for(let i=0;i<3;i++){
+  await estimates.nth(i).click();
+  await page.waitForURL("**"+countertopEstimate);
+  assert.deepEqual(await page.locator('input[name="needs[]"]:checked').evaluateAll(xs=>xs.map(x=>x.value)),["Kitchen Countertops"],"countertop estimate preselection");
+  await page.goto(base+"/kitchen-countertops",{waitUntil:"load"});
+ }
+ if(width<1024){
+  const button=page.locator("#mobile-menu-toggle");await button.focus();await button.press("Enter");
+  assert.equal(await button.getAttribute("aria-expanded"),"true");assert.ok(await page.locator("#mobile-nav").isVisible());
+  if(width===390)await page.screenshot({path:"tests/screenshots/390-countertops-open-menu.png"});
+  await button.press("Space");assert.equal(await button.getAttribute("aria-expanded"),"false");
+ }
+ console.log("APPROVED COUNTERTOPS",width,"option cards:",boxes,"content image bytes:",imageBytes,"three estimate link clicks passed");
+}
+
 (async()=>{
 const xml=await (await fetch(base+"/sitemap.xml")).text(),paths=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>new URL(x[1]).pathname);
 assert.equal(paths.length,15);
@@ -299,6 +418,7 @@ for(const width of [360,390,768,1024,1280,1440,1920]){
   if(path==="/")await qaApprovedHomepage(page,width);
   if(path==="/services")await qaApprovedServices(page,width);
   if(path==="/kitchen-cabinets")await qaApprovedCabinets(page,width);
+  if(path==="/kitchen-countertops")await qaApprovedCountertops(page,width);
   assert.ok(metrics.h1,path);assert.ok(metrics.scroll<=metrics.client+1,JSON.stringify({width,path,...metrics}));assert.deepEqual(metrics.broken,[],path);assert.deepEqual(errs,[],path);console.log(width,path,metrics.load+"ms local","LCP",metrics.lcp,"CLS",metrics.cls);
   if([390,1024,1280,1440].includes(width)&&["/","/kitchen-cabinets","/kitchen-countertops","/kitchen-remodeling","/bathroom-remodeling","/projects","/contact"].includes(path)){await page.screenshot({path:"tests/screenshots/"+width+"-"+(path==="/"?"home":path.slice(1))+".png"});}
  }
