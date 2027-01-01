@@ -72,6 +72,88 @@ async function qaApprovedHomepage(page,width){
  console.log("APPROVED HOME",width,"cards:",boxes,"content image bytes:",imageBytes,"18 external-to-home canonical links + Home verified");
 }
 
+const approvedServicesImages=["/images/inspiration/tailored-wood-kitchen-layout.webp","/images/inspiration/light-quartz-kitchen-countertop.webp","/images/inspiration/white-contemporary-island-kitchen.webp","/images/inspiration/bathroom-oak-vanity-shower.webp"];
+const approvedServicesNames=["Kitchen Cabinets","Kitchen Countertops","Complete Kitchen Remodeling","Complete Bathroom Remodeling"];
+const approvedServiceValues=["Kitchen Cabinets","Kitchen Countertops","Complete Kitchen Redesign","Complete Bathroom Redesign"];
+const approvedServicePaths=["/kitchen-cabinets","/kitchen-countertops","/kitchen-remodeling","/bathroom-remodeling"];
+const approvedServiceAnchors=["cabinets","countertops","kitchen-redesign","bathroom-redesign"];
+async function qaApprovedServices(page,width){
+ const main=page.locator("main.services-main");
+ assert.equal(await main.count(),1);
+ assert.equal(await page.locator("h1").count(),1);
+ assert.equal(await main.locator("h1").innerText(),"Kitchen & Bathroom Remodeling Services in Chicago and Nearby Suburbs");
+ assert.equal(await page.title(),"Kitchen & Bathroom Services in Chicago | Chicago Luxe Kitchens and Baths");
+ assert.equal(await page.locator('meta[name="description"]').getAttribute("content"),"Compare kitchen cabinets, countertops, complete kitchen and bathroom remodeling in Chicago and nearby suburbs. Based in Glendale Heights. Free estimates.");
+ assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),"https://chicagoluxekitchensandbaths.com/services");
+ assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"),"index, follow, max-image-preview:large");
+ assert.ok((await main.locator(".intro-copy .lead").innerText()).includes("all of Chicago and surrounding suburbs within about a one-hour drive of Chicago"));
+ assert.equal(await main.locator(".image-note").innerText(),"Images are design inspiration and do not depict completed customer projects.");
+ const cards=main.locator(".service-card");
+ assert.equal(await cards.count(),4);
+ assert.deepEqual(await cards.locator("h3").allTextContents(),approvedServicesNames);
+ assert.deepEqual(await cards.evaluateAll(xs=>xs.map(x=>x.id)),approvedServiceAnchors);
+ assert.deepEqual(await cards.locator("a.btn-outline").evaluateAll(xs=>xs.map(x=>x.getAttribute("href"))),approvedServicePaths);
+ assert.deepEqual(await cards.locator("a.btn-primary").evaluateAll(xs=>xs.map(x=>x.getAttribute("href"))),approvedServiceValues.map(x=>"/contact?service="+encodeURIComponent(x)+"#project-enquiry"));
+ const boxes=await cards.evaluateAll(xs=>xs.map(x=>{const r=x.getBoundingClientRect();return {w:r.width,h:r.height}}));
+ assert.ok(boxes.every(x=>Math.abs(x.w-boxes[0].w)<2&&Math.abs(x.h-boxes[0].h)<2),width+" four equal cards "+JSON.stringify(boxes));
+ assert.equal(await main.locator(".intro-panel .btn-primary").getAttribute("href"),"/contact#project-enquiry");
+ assert.equal(await main.locator(".intro-panel .btn-outline").getAttribute("href"),"#service-options");
+ assert.equal(await main.locator(".final .btn-primary").getAttribute("href"),"/contact#project-enquiry");
+ assert.equal(await main.locator(".final .btn-outline").getAttribute("href"),"tel:+13316002536");
+ assert.equal(await page.locator(".luxe-mobile-actions").isVisible(),width<768,"mobile quick contact visibility");
+ assert.equal(await page.locator(".luxe-mobile-actions a").last().getAttribute("href"),"/contact#project-enquiry");
+ const graph=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())["@graph"];
+ assert.ok(graph.some(x=>x["@id"]==="https://chicagoluxekitchensandbaths.com/#business"&&x.name==="Chicago Luxe Kitchens and Baths"&&x.telephone==="+1-331-600-2536"));
+ const faqs=graph.find(x=>x["@type"]==="FAQPage").mainEntity.map(q=>({name:q.name,answer:q.acceptedAnswer.text}));
+ assert.deepEqual(faqs,await main.locator("details.question").evaluateAll(xs=>xs.map(d=>({name:d.querySelector("summary").textContent.trim(),answer:d.querySelector("p").textContent.trim()}))));
+ assert.equal(faqs.length,5);assert.ok(faqs[4].answer.includes("all of Chicago and surrounding suburbs within about a one-hour drive of Chicago"));
+ const images=main.locator("img");
+ assert.deepEqual(await images.evaluateAll(xs=>xs.map(x=>x.getAttribute("src"))),approvedServicesImages);
+ let imageBytes=0;
+ for(let i=0;i<approvedServicesImages.length;i++){
+  const item=images.nth(i);imageBytes+=fs.statSync("."+approvedServicesImages[i]).size;
+  assert.equal(await item.getAttribute("loading"),"lazy");
+  await item.scrollIntoViewIfNeeded();await item.evaluate(x=>x.decode());
+  assert.ok(await item.evaluate(x=>x.complete&&x.naturalWidth===Number(x.getAttribute("width"))&&x.naturalHeight===Number(x.getAttribute("height"))&&x.alt.trim().length>0),"loaded image dimensions, alt "+approvedServicesImages[i]);
+ }
+ assert.ok(imageBytes<300*1024,"four services images under 300 KiB");
+ const links=await page.locator('a[href^="/"],a[href^="#"]').evaluateAll(xs=>[...new Set(xs.map(x=>x.getAttribute("href")))]);
+ if(width===360){
+  for(const destination of links){
+   const [path,fragment]=destination.split("#");
+   if(!path){assert.equal(await page.locator('[id="'+fragment+'"]').count(),1,"local anchor "+fragment);continue}
+   const res=await page.request.get(base+path,{maxRedirects:0});assert.equal(res.status(),200,"services destination "+destination);
+   if(fragment)assert.ok((await res.text()).includes('id="'+fragment+'"'),"destination anchor "+destination);
+  }
+  const xml=await (await page.request.get(base+"/sitemap.xml")).text();
+  const entry=[...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map(x=>x[0]).find(x=>x.includes("<loc>https://chicagoluxekitchensandbaths.com/services</loc>"));
+  assert.deepEqual([...entry.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(x=>new URL(x[1]).pathname),approvedServicesImages,"services-only sitemap images");
+ }
+ const question=main.locator("details.question").nth(1),summary=question.locator("summary");
+ assert.equal(await question.evaluate(x=>x.open),false);
+ await summary.focus();await summary.press("Enter");
+ assert.equal(await question.evaluate(x=>x.open),true,"FAQ keyboard expands");
+ await summary.press("Enter");assert.equal(await question.evaluate(x=>x.open),false,"FAQ keyboard collapses");await summary.evaluate(x=>x.blur());
+ await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(120);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"services width after lazy assets");
+ if([390,1440].includes(width))await page.screenshot({path:"tests/screenshots/services-full-"+width+".png",fullPage:true});
+ await page.screenshot({path:"tests/screenshots/"+width+"-services.png"});
+ for(let i=0;i<4;i++){
+  await main.locator(".service-card").nth(i).locator(".btn-primary").click();
+  await page.waitForURL("**/contact?service="+encodeURIComponent(approvedServiceValues[i])+"#project-enquiry");
+  assert.deepEqual(await page.locator('input[name="needs[]"]:checked').evaluateAll(xs=>xs.map(x=>x.value)),[approvedServiceValues[i]],"services clicked estimate preselection");
+  await page.goto(base+"/services",{waitUntil:"load"});
+ }
+ if(width<1024){
+  const button=page.locator("#mobile-menu-toggle");await button.focus();await button.press("Enter");
+  assert.equal(await button.getAttribute("aria-expanded"),"true");
+  assert.ok(await page.locator("#mobile-nav").isVisible());
+  if(width===390)await page.screenshot({path:"tests/screenshots/390-services-open-menu.png"});
+  await button.press("Space");assert.equal(await button.getAttribute("aria-expanded"),"false");
+ }
+ console.log("APPROVED SERVICES",width,"cards:",boxes,"content image bytes:",imageBytes,"four estimate link clicks passed");
+}
+
 (async()=>{
 const xml=await (await fetch(base+"/sitemap.xml")).text(),paths=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>new URL(x[1]).pathname);
 assert.equal(paths.length,15);
@@ -121,6 +203,7 @@ for(const width of [360,390,768,1024,1280,1440,1920]){
   if(width>=1024){assert.ok(await page.locator('nav[aria-label="Primary"]').isVisible(),path+" desktop nav");assert.ok(!(await page.locator("#mobile-menu-toggle").isVisible()),path+" desktop menu toggle");}
   else{assert.ok(await page.locator("#mobile-menu-toggle").isVisible(),path+" mobile menu toggle");assert.ok(!(await page.locator("#mobile-nav").isVisible()),path+" menu starts closed");}
   if(path==="/")await qaApprovedHomepage(page,width);
+  if(path==="/services")await qaApprovedServices(page,width);
   assert.ok(metrics.h1,path);assert.ok(metrics.scroll<=metrics.client+1,JSON.stringify({width,path,...metrics}));assert.deepEqual(metrics.broken,[],path);assert.deepEqual(errs,[],path);console.log(width,path,metrics.load+"ms local","LCP",metrics.lcp,"CLS",metrics.cls);
   if([390,1024,1280,1440].includes(width)&&["/","/kitchen-cabinets","/kitchen-countertops","/kitchen-remodeling","/bathroom-remodeling","/projects","/contact"].includes(path)){await page.screenshot({path:"tests/screenshots/"+width+"-"+(path==="/"?"home":path.slice(1))+".png"});}
  }
